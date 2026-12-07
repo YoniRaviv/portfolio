@@ -148,7 +148,7 @@ const toHref = (href: string) => (isHome || !href.startsWith('#') ? href : `/${h
         opacity: 0.85;
     }
 
-    /* ── desktop links (D1: animated underline + active brackets + hover) ── */
+    /* ── desktop links (hover underline + active brackets) ── */
     nav.top ul {
         list-style: none;
         display: flex;
@@ -173,10 +173,12 @@ const toHref = (href: string) => (isHome || !href.startsWith('#') ? href : `/${h
         opacity: 1;
         background-size: 100% 2px;
     }
-    nav.top ul a.active {
+    /* active state is brackets + color only; no underline, even on hover */
+    nav.top ul a.active,
+    nav.top ul a.active:hover {
         opacity: 1;
         color: var(--accent);
-        background-size: 100% 2px;
+        background-size: 0 2px;
     }
     /* brackets reserve space at opacity 0 so activating doesn't shift neighbours */
     nav.top ul a:not(.blog)::before {
