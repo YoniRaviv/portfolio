@@ -117,7 +117,7 @@ export const GET: APIRoute = async ({ props }) => {
             },
             children: [
               { type: 'span', props: { children: dateLabel } },
-              { type: 'span', props: { children: 'YONATHANRAVIV.DEV' } },
+              { type: 'span', props: { children: 'YONATHAN-RAVIV.DEV' } },
             ],
           },
         },

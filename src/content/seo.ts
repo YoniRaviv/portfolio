@@ -1,5 +1,6 @@
 import type { CollectionEntry } from 'astro:content';
 import { site } from './site';
+import { proseWordCount } from '@/lib/thoughts';
 
 export const defaultSEO = {
   title: `${site.name} — ${site.jobTitle}`,
@@ -73,14 +74,14 @@ export function blogPostingSchema(
 ) {
   const slug = post.id;
   const body = post.body ?? '';
-  const wordCount = body.trim().split(/\s+/).filter(Boolean).length;
+  const wordCount = proseWordCount(body);
   const published = post.data.date.toISOString();
   const modified = (post.data.updated ?? post.data.date).toISOString();
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     '@id': `${site.url}/thoughts/${slug}#post`,
-    mainEntityOfPage: `${site.url}/thoughts/${slug}`,
+    mainEntityOfPage: `${site.url}/thoughts/${slug}/`,
     headline: post.data.title,
     description: post.data.description,
     datePublished: published,
