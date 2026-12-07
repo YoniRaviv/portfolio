@@ -1,6 +1,6 @@
 ---
 title: "Agents got me 7x. An AI-SDLC got me 22x."
-description: "How I run a team's software delivery with agents: tickets as contracts, parallel lanes, fresh agents that re-prove every PR, and a day and night shift across two machines."
+description: "How I run a team's AI-SDLC: tickets as contracts, parallel agent lanes, fresh agents that re-prove every PR, and a night shift that keeps building while I sleep."
 date: 2026-12-07
 ---
 
@@ -72,6 +72,74 @@ We dropped story points too. A ticket is sized by how long it takes a person to 
 | Review and verify | a different agent, sometimes a second model family, then one named person |
 | Decide when something is unclear | a person, on a Decision ticket |
 | Merge | a person |
+
+## From an idea to a ticket
+
+Work doesn't start as a ticket. It starts as someone's idea, and every step after that has one written artifact, one home and one person who accepts it.
+
+Anyone with an idea writes an intent, usually with Claude's help. It's a Confluence page, and a button creates it from the right template in the right place. The AI team accepts or rejects it on a Decision ticket, and an accepted intent becomes a candidate bet. After that the intent is never rewritten. It's the record of what was asked for, and everything downstream is measured against it.
+
+Sometimes the intent doesn't tell us what the request is really made of. Then one person from the squad sits with whoever does the work today and writes a discovery page next to it: how often it happens, a walkthrough of the last real case, where the data lives and what's wrong with it. The business never has to write one and is never blocked on one.
+
+
+<svg viewBox="0 0 720 344" width="100%" id="diag-intake" role="img" aria-label="From an idea to a ticket, across three homes. In Confluence, anyone writes an intent, accepted or rejected on a Decision ticket; when the intent isn't enough, a discovery page is written by sitting with whoever does the work. In Jira, the PM writes the PRD into the bet Epic's fields, and the bet is picked at the betting table. In the repo, the engineer writes the spec and plan with an agent, and the PM confirms it covers the PRD. The to-spec skill publishes the spec to Jira as tickets with their contract fields filled, and the tickets go into the run loop: lanes, build, review, merge.">
+  <style>
+    #diag-intake .box   { fill: rgba(191, 178, 155, 0.04); stroke: rgba(191, 178, 155, 0.45); stroke-width: 1; }
+    #diag-intake .focal { fill: rgba(255, 111, 89, 0.08); stroke: var(--accent); stroke-width: 1.2; }
+    #diag-intake .opt   { fill: none; stroke: rgba(191, 178, 155, 0.35); stroke-width: 1; stroke-dasharray: 4 4; }
+    #diag-intake .lane  { stroke: rgba(191, 178, 155, 0.15); stroke-width: 1; }
+    #diag-intake .arrow { stroke: rgba(191, 178, 155, 0.55); stroke-width: 1.2; fill: none; }
+    #diag-intake .dash  { stroke: rgba(191, 178, 155, 0.45); stroke-width: 1.2; fill: none; stroke-dasharray: 3 3; }
+    #diag-intake .tag   { font-family: var(--mono); font-size: 10px; fill: var(--accent); letter-spacing: 0.16em; }
+    #diag-intake .tag-d { font-family: var(--mono); font-size: 10px; fill: var(--text-dim); letter-spacing: 0.16em; }
+    #diag-intake .name  { font-family: var(--display); font-size: 19px; fill: var(--text-bright); letter-spacing: 0.04em; }
+    #diag-intake .sub   { font-family: var(--mono); font-size: 10.5px; fill: var(--text-dim); }
+  </style>
+  <defs><marker id="intake-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="rgba(191,178,155,0.7)"/></marker></defs>
+
+  <text class="tag-d" x="20" y="20">// ONE ARTIFACT PER STEP. ONE HOME. ONE PERSON WHO ACCEPTS IT</text>
+  <line class="lane" x1="20" y1="132" x2="700" y2="132"/>
+  <line class="lane" x1="20" y1="232" x2="700" y2="232"/>
+  <text class="tag-d" x="20" y="80">CONFLUENCE</text><text class="sub" x="20" y="96">what + why</text>
+  <text class="tag-d" x="20" y="180">JIRA</text><text class="sub" x="20" y="196">bet + state</text>
+  <text class="tag-d" x="20" y="280">REPO</text><text class="sub" x="20" y="296">how</text>
+
+  <line class="dash" x1="240" y1="64" x2="258" y2="64" marker-end="url(#intake-a)"/>
+  <path class="arrow" d="M 240 104 L 242 104 Q 250 104 250 112 L 250 174 Q 250 182 258 182" marker-end="url(#intake-a)"/>
+  <line class="dash" x1="326" y1="124" x2="326" y2="138" marker-end="url(#intake-a)"/>
+  <path class="arrow" d="M 392 204 L 394 204 Q 402 204 402 212 L 402 274 Q 402 282 410 282" marker-end="url(#intake-a)"/>
+  <path class="arrow" d="M 544 262 L 546 262 Q 554 262 554 254 L 554 190 Q 554 182 562 182" marker-end="url(#intake-a)"/>
+  <line class="arrow" x1="630" y1="224" x2="630" y2="238" marker-end="url(#intake-a)"/>
+
+  <rect class="focal" x="108" y="40" width="132" height="84" rx="2"/>
+  <text class="tag" x="120" y="60">// ANYONE</text><text class="name" x="120" y="82">INTENT</text>
+  <text class="sub" x="120" y="98">accepted on a</text><text class="sub" x="120" y="112">Decision ticket</text>
+
+  <rect class="opt" x="260" y="40" width="132" height="84" rx="2"/>
+  <text class="tag-d" x="272" y="60">// IF NEEDED</text><text class="name" x="272" y="82">DISCOVERY</text>
+  <text class="sub" x="272" y="98">sit with whoever</text><text class="sub" x="272" y="112">does the work</text>
+
+  <rect class="box" x="260" y="140" width="132" height="84" rx="2"/>
+  <text class="tag-d" x="272" y="160">// PM</text><text class="name" x="272" y="182">PRD · BET EPIC</text>
+  <text class="sub" x="272" y="198">picked at the</text><text class="sub" x="272" y="212">betting table</text>
+
+  <rect class="box" x="412" y="240" width="132" height="84" rx="2"/>
+  <text class="tag-d" x="424" y="260">// ENGINEER</text><text class="name" x="424" y="282">SPEC + PLAN</text>
+  <text class="sub" x="424" y="298">PM confirms it</text><text class="sub" x="424" y="312">covers the PRD</text>
+
+  <rect class="focal" x="564" y="140" width="132" height="84" rx="2"/>
+  <text class="tag" x="576" y="160">// /TO-SPEC</text><text class="name" x="576" y="182">TICKETS</text>
+  <text class="sub" x="576" y="198">contract fields</text><text class="sub" x="576" y="212">from the spec</text>
+
+  <rect class="opt" x="564" y="240" width="132" height="84" rx="2"/>
+  <text class="tag-d" x="576" y="260">// NEXT</text><text class="name" x="576" y="282">THE RUN LOOP</text>
+  <text class="sub" x="576" y="298">lanes, build,</text><text class="sub" x="576" y="312">review, merge</text>
+</svg>
+
+
+When a bet is picked, the PM writes the PRD straight into the bet's Epic fields: the metric and its baseline, the business rules, the acceptance criteria and what's out of scope. Then the engineer opens the repo and writes the technical spec and plan with an agent, and the PM confirms it covers the PRD.
+
+The last step turns the spec into tickets. We use Matt Pocock's [/to-spec](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-spec) skill and publish straight to Jira. The spec's implementation decisions become the ticket's context pointers, its testing decisions become the Done when, and its out-of-scope becomes the Must not. So by the time a ticket reaches the board, its contract already comes from the spec.
 
 ## Tickets are contracts
 
