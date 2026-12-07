@@ -96,41 +96,33 @@ Sometimes the intent doesn't tell us what the request is really made of. Then on
     #diag-intake .sub   { font-family: var(--mono); font-size: 10.5px; fill: var(--text-dim); }
   </style>
   <defs><marker id="intake-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="rgba(191,178,155,0.7)"/></marker></defs>
-
   <text class="tag-d" x="20" y="20">// ONE ARTIFACT PER STEP. ONE HOME. ONE PERSON WHO ACCEPTS IT</text>
   <line class="lane" x1="20" y1="132" x2="700" y2="132"/>
   <line class="lane" x1="20" y1="232" x2="700" y2="232"/>
   <text class="tag-d" x="20" y="80">CONFLUENCE</text><text class="sub" x="20" y="96">what + why</text>
   <text class="tag-d" x="20" y="180">JIRA</text><text class="sub" x="20" y="196">bet + state</text>
   <text class="tag-d" x="20" y="280">REPO</text><text class="sub" x="20" y="296">how</text>
-
   <line class="dash" x1="240" y1="64" x2="258" y2="64" marker-end="url(#intake-a)"/>
   <path class="arrow" d="M 240 104 L 242 104 Q 250 104 250 112 L 250 174 Q 250 182 258 182" marker-end="url(#intake-a)"/>
   <line class="dash" x1="326" y1="124" x2="326" y2="138" marker-end="url(#intake-a)"/>
   <path class="arrow" d="M 392 204 L 394 204 Q 402 204 402 212 L 402 274 Q 402 282 410 282" marker-end="url(#intake-a)"/>
   <path class="arrow" d="M 544 262 L 546 262 Q 554 262 554 254 L 554 190 Q 554 182 562 182" marker-end="url(#intake-a)"/>
   <line class="arrow" x1="630" y1="224" x2="630" y2="238" marker-end="url(#intake-a)"/>
-
   <rect class="focal" x="108" y="40" width="132" height="84" rx="2"/>
   <text class="tag" x="120" y="60">// ANYONE</text><text class="name" x="120" y="82">INTENT</text>
   <text class="sub" x="120" y="98">accepted on a</text><text class="sub" x="120" y="112">Decision ticket</text>
-
   <rect class="opt" x="260" y="40" width="132" height="84" rx="2"/>
   <text class="tag-d" x="272" y="60">// IF NEEDED</text><text class="name" x="272" y="82">DISCOVERY</text>
   <text class="sub" x="272" y="98">sit with whoever</text><text class="sub" x="272" y="112">does the work</text>
-
   <rect class="box" x="260" y="140" width="132" height="84" rx="2"/>
   <text class="tag-d" x="272" y="160">// PM</text><text class="name" x="272" y="182">PRD · BET EPIC</text>
   <text class="sub" x="272" y="198">picked at the</text><text class="sub" x="272" y="212">betting table</text>
-
   <rect class="box" x="412" y="240" width="132" height="84" rx="2"/>
   <text class="tag-d" x="424" y="260">// ENGINEER</text><text class="name" x="424" y="282">SPEC + PLAN</text>
   <text class="sub" x="424" y="298">PM confirms it</text><text class="sub" x="424" y="312">covers the PRD</text>
-
   <rect class="focal" x="564" y="140" width="132" height="84" rx="2"/>
   <text class="tag" x="576" y="160">// /TO-SPEC</text><text class="name" x="576" y="182">TICKETS</text>
   <text class="sub" x="576" y="198">contract fields</text><text class="sub" x="576" y="212">from the spec</text>
-
   <rect class="opt" x="564" y="240" width="132" height="84" rx="2"/>
   <text class="tag-d" x="576" y="260">// NEXT</text><text class="name" x="576" y="282">THE RUN LOOP</text>
   <text class="sub" x="576" y="298">lanes, build,</text><text class="sub" x="576" y="312">review, merge</text>
@@ -171,7 +163,6 @@ So the board enforces the template with three gates. Each one stops the ticket o
     <marker id="gates-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="rgba(191,178,155,0.6)"/></marker>
     <marker id="gates-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF6F59"/></marker>
   </defs>
-
   <path class="bounce" d="M 186 112 C 186 72, 70 72, 70 108" marker-end="url(#gates-b)"/>
   <path class="bounce" d="M 418 176 C 418 216, 302 216, 302 180" marker-end="url(#gates-b)"/>
   <line class="arrow" x1="120" y1="144" x2="134" y2="144" marker-end="url(#gates-a)"/>
@@ -179,7 +170,6 @@ So the board enforces the template with three gates. Each one stops the ticket o
   <line class="arrow" x1="352" y1="144" x2="366" y2="144" marker-end="url(#gates-a)"/>
   <line class="arrow" x1="468" y1="144" x2="482" y2="144" marker-end="url(#gates-a)"/>
   <line class="arrow" x1="584" y1="144" x2="598" y2="144" marker-end="url(#gates-a)"/>
-
   <rect class="side" x="20" y="112" width="100" height="64" rx="2"/>
   <text class="name" x="30" y="140">TO DO</text><text class="sub" x="30" y="160">worth doing?</text>
   <rect class="box" x="136" y="112" width="100" height="64" rx="2"/>
@@ -192,12 +182,10 @@ So the board enforces the template with three gates. Each one stops the ticket o
   <text class="name" x="494" y="140">IN QA</text><text class="sub" x="494" y="160">holds live?</text>
   <rect class="side" x="600" y="112" width="100" height="64" rx="2"/>
   <text class="name" x="610" y="140">DONE</text><text class="sub" x="610" y="160">closed</text>
-
   <circle class="dot" cx="128" cy="144" r="8"/><text class="gnum" x="125" y="148">1</text>
   <circle class="dot" cx="128" cy="82" r="8"/><text class="gnum" x="125" y="86">2</text>
   <circle class="dot" cx="360" cy="205" r="8"/><text class="gnum" x="357" y="209">3</text>
   <text class="tag" x="20" y="40">// ONE ROUTE THROUGH THE BOARD. NO SHORTCUT TRANSITIONS</text>
-
   <text class="tag" x="20" y="252">// GATE 1 · REFUSE</text>
   <text class="sub" x="20" y="270">Done when or Executor empty</text>
   <text class="sub" x="20" y="286">the ticket can't leave To Do</text>
@@ -237,15 +225,12 @@ The 12 sessions are now one coordinator session. It's a skill I wrote, and its f
     <marker id="orch-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="rgba(191,178,155,0.7)"/></marker>
     <marker id="orch-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF6F59"/></marker>
   </defs>
-
   <rect class="zone" x="484" y="36" width="216" height="220" rx="2"/>
   <text class="tag" x="484" y="24">// FRESH AGENTS, CHANGE NOTHING</text>
-
   <line class="arrow" x1="212" y1="96" x2="250" y2="96" marker-end="url(#orch-a)"/>
   <line class="arrow" x1="444" y1="80" x2="494" y2="80" marker-end="url(#orch-a)"/>
   <rect class="mask" x="452" y="60" width="28" height="12"/><text class="lbl" x="466" y="69" text-anchor="middle">PR</text>
   <path class="arrow" d="M 444 120 L 460 120 Q 468 120 468 128 L 468 196 Q 468 204 476 204 L 494 204" marker-end="url(#orch-a)"/>
-
   <path class="hot" d="M 576 256 L 576 292 Q 576 300 568 300 L 446 300" marker-end="url(#orch-b)"/>
   <rect class="mask" x="472" y="280" width="68" height="12"/><text class="lbl" x="506" y="289" text-anchor="middle">FINDINGS</text>
   <path class="hot" d="M 444 332 L 632 332 Q 640 332 640 324 L 640 258" marker-end="url(#orch-b)"/>
@@ -253,35 +238,27 @@ The 12 sessions are now one coordinator session. It's a skill I wrote, and its f
   <line class="arrow" x1="672" y1="256" x2="672" y2="390" marker-end="url(#orch-a)"/>
   <rect class="mask" x="600" y="352" width="64" height="12"/><text class="lbl" x="662" y="361" text-anchor="end">ALL PASS</text>
   <line class="arrow" x1="496" y1="444" x2="446" y2="444" marker-end="url(#orch-a)"/>
-
   <rect class="me" x="20" y="48" width="192" height="96" rx="2"/>
   <text class="tag-d" x="36" y="70">// 01 · ME</text><text class="name" x="36" y="94">APPROVE THE PLAN</text>
   <text class="sub" x="36" y="112">lanes, models, PR shape</text><text class="sub" x="36" y="126">nothing starts before</text>
-
   <rect class="box" x="252" y="48" width="192" height="96" rx="2"/>
   <text class="tag-d" x="268" y="70">// 02 · PER TICKET</text><text class="name" x="268" y="94">BUILD</text>
   <text class="sub" x="268" y="112">own worktree + port</text><text class="sub" x="268" y="126">model from the matrix</text>
-
   <rect class="rev" x="496" y="48" width="192" height="96" rx="2"/>
   <text class="tag" x="512" y="70">// 03 · CODEX · SOL</text><text class="name" x="512" y="94">CODE REVIEW</text>
   <text class="sub" x="512" y="112">against the repo's</text><text class="sub" x="512" y="126">REVIEW.md + the spec</text>
-
   <rect class="rev" x="496" y="156" width="192" height="96" rx="2"/>
   <text class="tag" x="512" y="178">// 04 · VERIFY</text><text class="name" x="512" y="202">VERIFICATION SKILL</text>
   <text class="sub" x="512" y="220">proves every Done-when</text><text class="sub" x="512" y="234">line on the real app</text>
-
   <rect class="box" x="252" y="268" width="192" height="96" rx="2"/>
   <text class="tag-d" x="268" y="290">// 05 · SAME THREAD</text><text class="name" x="268" y="314">FIX</text>
   <text class="sub" x="268" y="332">builder fixes findings</text><text class="sub" x="268" y="346">max 2 rounds, then me</text>
-
   <rect class="box" x="496" y="392" width="192" height="100" rx="2"/>
   <text class="tag-d" x="512" y="414">// 06</text><text class="name" x="512" y="438">SHIP</text>
   <text class="sub" x="512" y="456">PR-body skill writes it</text><text class="sub" x="512" y="470">stacked or single PR</text><text class="sub" x="512" y="484">Evidence: on the ticket</text>
-
   <rect class="me" x="252" y="392" width="192" height="100" rx="2"/>
   <text class="tag-d" x="268" y="414">// 07 · ME</text><text class="name" x="268" y="438">MERGE</text>
   <text class="sub" x="268" y="456">next ticket in the</text><text class="sub" x="268" y="470">lane starts</text>
-
   <text class="tag-d" x="20" y="292">// THE COORDINATOR</text>
   <text class="sub" x="20" y="312">never builds, reviews</text>
   <text class="sub" x="20" y="326">or tests. It dispatches</text>
@@ -307,26 +284,19 @@ Every ticket also gets its model from a decision matrix, and the brief sets the 
     #diag-plan .cell  { font-family: var(--mono); font-size: 10.5px; fill: var(--text); }
   </style>
   <defs><marker id="plan-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="rgba(191,178,155,0.7)"/></marker></defs>
-
   <text class="tag-d" x="20" y="20">// LANES: SAME FILES RUN IN ORDER, SEPARATE FILES RUN AT ONCE</text>
-
   <line class="arrow" x1="336" y1="76" x2="358" y2="76" marker-end="url(#plan-a)"/>
   <line class="arrow" x1="508" y1="76" x2="530" y2="76" marker-end="url(#plan-a)"/>
-
   <text class="name" x="20" y="66">LANE A</text><text class="sub" x="20" y="82">shared files, in order</text><text class="tag" x="20" y="98">STACKED PRS</text>
   <rect class="chip" x="188" y="52" width="148" height="48" rx="2"/><text class="tag-d" x="200" y="72">T1</text><text class="cell" x="200" y="88">opus</text>
   <rect class="chip" x="360" y="52" width="148" height="48" rx="2"/><text class="tag-d" x="372" y="72">T2 · ON T1</text><text class="cell" x="372" y="88">sonnet</text>
   <rect class="chip" x="532" y="52" width="148" height="48" rx="2"/><text class="tag-d" x="544" y="72">T3 · ON T2</text><text class="cell" x="544" y="88">sonnet</text>
-
   <text class="name" x="20" y="138">LANE B</text><text class="sub" x="20" y="154">its own files</text><text class="tag-d" x="20" y="170">SINGLE PR</text>
   <rect class="chip" x="188" y="124" width="148" height="48" rx="2"/><text class="tag-d" x="200" y="144">T4</text><text class="cell" x="200" y="160">fable</text>
-
   <text class="name" x="20" y="210">LANE C</text><text class="sub" x="20" y="226">its own files</text><text class="tag-d" x="20" y="242">SINGLE PR</text>
   <rect class="chip" x="188" y="196" width="148" height="48" rx="2"/><text class="tag-d" x="200" y="216">T5</text><text class="cell" x="200" y="232">haiku</text>
-
   <text class="tag-d" x="20" y="272">// A, B AND C RUN AT THE SAME TIME. EACH TICKET: OWN WORKTREE, OWN PORT</text>
   <line class="rule" x1="20" y1="288" x2="700" y2="288"/>
-
   <text class="tag-d" x="20" y="316">// DECISION MATRIX: WHICH MODEL BUILDS EACH TICKET</text>
   <text class="tag-d" x="20" y="340">TICKET</text><text class="tag-d" x="284" y="340">MODEL</text>
   <line class="rule" x1="20" y1="348" x2="460" y2="348"/>
@@ -336,7 +306,6 @@ Every ticket also gets its model from a decision matrix, and the brief sets the 
   <text class="cell" x="20" y="434">ambiguous, cross-module</text><text class="cell" x="284" y="434">opus</text>
   <text class="cell" x="20" y="456">self-contained backend</text><text class="cell" x="284" y="456">opus</text>
   <text class="cell" x="20" y="478">architecture, wide changes</text><text class="cell" x="284" y="478">fable</text>
-  
   <rect class="focal" x="500" y="300" width="200" height="186" rx="2"/>
   <text class="tag" x="516" y="322">// ME</text><text class="name" x="516" y="346">APPROVE THE PLAN</text>
   <text class="sub" x="516" y="366">reads like a spec:</text>
@@ -405,40 +374,34 @@ All of this runs in [T3 Code](https://github.com/pingdotgg/t3code), and not only
     #diag-machines .big   { font-family: var(--display); font-size: 28px; fill: var(--text-bright); letter-spacing: 0.04em; }
     #diag-machines .sub   { font-family: var(--mono); font-size: 10.5px; fill: var(--text-dim); }
   </style>
-
   <line class="wire" x1="124" y1="112" x2="124" y2="148"/>
   <line class="wire" x1="360" y1="112" x2="360" y2="148"/>
   <line class="wire" x1="596" y1="112" x2="596" y2="148"/>
   <line class="wire" x1="124" y1="276" x2="124" y2="312"/>
   <line class="wire" x1="360" y1="276" x2="360" y2="312"/>
   <line class="wire" x1="596" y1="276" x2="596" y2="312"/>
-
   <rect class="focal" x="20" y="20" width="680" height="92" rx="2"/>
   <text class="tag" x="36" y="42">// CONTROL PLANE · ONE SCREEN</text><text class="big" x="36" y="72">T3 CODE</text>
   <text class="sub" x="200" y="62">2 Claude accounts + 1 Codex account</text>
   <text class="sub" x="200" y="78">every thread picks its provider and account</text>
   <text class="sub" x="200" y="94">threads, PRs and Jira status together</text>
-
   <rect class="box" x="20" y="148" width="208" height="128" rx="2"/>
   <text class="tag-d" x="36" y="170">// LAPTOP</text><text class="name" x="36" y="194">DAY SHIFT</text>
   <text class="sub" x="36" y="214">the coordinator runs here</text>
   <text class="sub" x="36" y="230">approve plans, make calls</text>
   <text class="sub" x="36" y="246">review and merge</text>
-
   <rect class="focal" x="256" y="148" width="208" height="128" rx="2"/>
   <text class="tag" x="272" y="170">// SECURE BOX · SSH</text><text class="name" x="272" y="194">NIGHT SHIFT</text>
   <text class="sub" x="272" y="214">physical, locked down</text>
   <text class="sub" x="272" y="230">lanes + Codex reviews</text>
   <text class="sub" x="272" y="246">routines, eval gates</text>
   <text class="sub" x="272" y="262">Slack alert → morning fix</text>
-
   <rect class="box" x="492" y="148" width="208" height="128" rx="2"/>
   <text class="tag-d" x="508" y="170">// PHONE</text><text class="name" x="508" y="194">ANYWHERE</text>
   <text class="sub" x="508" y="214">commuting or away</text>
   <text class="sub" x="508" y="230">unblock a worker</text>
   <text class="sub" x="508" y="246">check status, merge</text>
   <text class="sub" x="508" y="262">pick up where I left off</text>
-
   <rect class="base" x="20" y="312" width="680" height="56" rx="2"/>
   <text class="tag-d" x="36" y="336">// WHERE THE WORK LIVES</text>
   <text class="sub" x="36" y="354">Jira · Confluence · GitHub · Slack. Agents read and write, people decide.</text>
@@ -468,28 +431,23 @@ I think the system did it. Here's the timeline. I've written code with AI since 
   </style>
   <text class="tag-d" x="20" y="20">// AVERAGE MERGED PRS PER 30 DAYS, BY HOW I WORKED</text>
   <line class="axis" x1="208" y1="40" x2="208" y2="316"/>
-
   <text class="name" x="20" y="66">CURSOR</text><text class="sub" x="20" y="82">Jul – Nov 2025</text>
   <rect class="bar" x="208" y="52" width="21" height="24"/>
   <text class="val" x="240" y="74">0.9×</text><text class="sub" x="284" y="72">14 PRS</text>
   <text class="sub" x="208" y="96">median PR 37 lines · reverts 0%</text>
-
   <text class="name" x="20" y="134">CLAUDE CODE</text><text class="sub" x="20" y="150">from Opus 4.5, Nov 2025</text><text class="sub" x="20" y="164">to Jun 2026</text>
   <rect class="bar" x="208" y="120" width="24" height="24"/>
   <text class="val" x="244" y="142">1.1×</text><text class="sub" x="288" y="140">16 PRS</text>
   <text class="sub" x="208" y="164">median PR 100 lines · reverts 0.9%</text>
-
   <text class="name" x="20" y="202">AGENTS, NO SYSTEM</text><text class="sub" x="20" y="218">many sessions at once</text><text class="sub" x="20" y="232">Jul – mid-Oct 2026</text>
   <rect class="bar" x="208" y="188" width="108" height="24"/>
   <text class="val" x="328" y="210">4.9×</text><text class="sub" x="372" y="208">70 PRS</text>
   <text class="sub" x="208" y="232">median PR 448 lines · reverts 0.8%</text>
-
   <text class="tag" x="20" y="262">// WITH THE SYSTEM</text>
   <text class="name" x="20" y="284">AI-SDLC</text><text class="sub" x="20" y="300">mid-Oct – Nov 2026</text>
   <rect class="hot" x="208" y="270" width="400" height="24"/>
   <text class="val" x="620" y="292">18×</text><text class="sub" x="660" y="290">262 PRS</text>
   <text class="sub" x="208" y="314">median PR 299 lines · reverts 0.2%</text>
-
   <text class="tag-d" x="20" y="348">// × = MULTIPLE OF MY MEDIAN MONTH, JUL 2025 – JUN 2026 (14.5 PRS)</text>
 </svg>
 
