@@ -23,17 +23,17 @@ const jsonLd = [blogIndexSchema(posts)];
     <Nav />
     <main class="thoughts-index">
         <header class="thi-head">
-            <p class="crumb">// THOUGHTS</p>
             <h1>Thoughts</h1>
-            <p class="lede">
-                Workflow notes, project deep-dives, and the occasional opinion.
-                Updated when something is worth writing about.
-            </p>
-            <p class="hdr-meta">
-                [ {String(posts.length).padStart(2, "0")} / POSTS ]
-                <span aria-hidden="true">·</span>
-                <a href="/rss.xml">RSS</a>
-            </p>
+            <div class="thi-side">
+                <p class="lede">
+                    Workflow notes, project deep-dives, and the occasional
+                    opinion. Updated when something is worth writing about.
+                </p>
+                <p class="hdr-meta">
+                    <span>[ {String(posts.length).padStart(2, "0")} / POSTS ]</span>
+                    <a href="/rss.xml">RSS</a>
+                </p>
+            </div>
         </header>
 
         {
@@ -46,29 +46,28 @@ const jsonLd = [blogIndexSchema(posts)];
                 </p>
             ) : (
                 <ol class="thi-list">
-                    {posts.map((post, i) => (
+                    {posts.map((post) => (
                         <li>
                             <a
                                 href={`/thoughts/${post.id}`}
                                 class="thi-row"
                                 data-thought-link
                             >
-                                <div class="meta-line">
-                                    <span class="idx">
-                                        {String(i + 1).padStart(2, "0")}
-                                    </span>
+                                <div class="meta">
                                     <time
                                         datetime={post.data.date.toISOString()}
                                     >
                                         {fmtDate(post.data.date)}
                                     </time>
-                                    <span class="read">
+                                    <span>
                                         {readingTimeMinutes(post.body ?? "")}{" "}
-                                        MIN
+                                        min read
                                     </span>
                                 </div>
-                                <h2>{post.data.title}</h2>
-                                <p class="excerpt">{post.data.description}</p>
+                                <div class="body">
+                                    <h2>{post.data.title}</h2>
+                                    <p class="excerpt">{post.data.description}</p>
+                                </div>
                             </a>
                         </li>
                     ))}
@@ -80,53 +79,67 @@ const jsonLd = [blogIndexSchema(posts)];
 </Base>
 
 <style>
+    /* Same grid as the article page: meta column, gutter, content column.
+       Titles here land on the same left edge as the article they open. */
     main.thoughts-index {
+        --cols: 180px 96px minmax(0, 1fr);
+        --measure: 52rem;
+        --rule: 1px dashed rgba(191, 178, 155, 0.16);
         position: relative;
         z-index: 10;
-        padding: 160px var(--pad-x) 160px;
-        max-width: 1080px;
+        max-width: 1440px;
         margin: 0 auto;
+        padding: 160px var(--pad-x) 160px;
     }
-    @media (max-width: 720px) {
+    @media (max-width: 900px) {
         main.thoughts-index {
+            --cols: minmax(0, 1fr);
             padding: 96px var(--pad-x) 96px;
         }
     }
 
-    .thi-head {
-        margin-bottom: 56px;
+    .thi-row {
+        display: grid;
+        grid-template-columns: var(--cols);
     }
-    .crumb {
-        font-family: var(--mono);
-        font-size: 11px;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: var(--accent);
+
+    /* Masthead: oversized title left, intro right, closed by a solid rule.
+       Deliberately breaks the list's meta/content grid so it reads as the
+       page's cover, not as another row. */
+    .thi-head {
+        display: grid;
+        grid-template-columns: auto minmax(0, 34rem);
+        justify-content: space-between;
+        align-items: end;
+        column-gap: 96px;
+        padding-bottom: 48px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid rgba(244, 238, 226, 0.35);
     }
     h1 {
         font-family: var(--display);
-        font-size: clamp(40px, 8vw, 64px);
-        line-height: 1.02;
-        letter-spacing: 0.04em;
+        font-size: clamp(64px, 13vw, 200px);
+        line-height: 0.82;
+        letter-spacing: 0.01em;
         color: var(--text-bright);
-        margin: 12px 0 14px;
+        margin: 0;
     }
     .lede {
-        color: var(--text);
-        font-size: 16px;
-        line-height: 1.6;
-        max-width: 60ch;
+        color: var(--text-bright);
+        font-size: 24px;
+        font-weight: 300;
+        line-height: 1.4;
+        text-wrap: balance;
     }
     .hdr-meta {
-        margin-top: 18px;
+        display: flex;
+        gap: 14px;
+        margin-top: 20px;
         font-family: var(--mono);
         font-size: 11px;
         letter-spacing: 0.16em;
         text-transform: uppercase;
         color: var(--text-dim);
-        display: flex;
-        gap: 10px;
-        align-items: center;
     }
     .hdr-meta a {
         color: var(--accent);
@@ -140,108 +153,113 @@ const jsonLd = [blogIndexSchema(posts)];
         list-style: none;
         padding: 0;
         margin: 0;
-        border-top: 1px dashed rgba(191, 178, 155, 0.16);
+    }
+    .thi-list li {
+        border-bottom: var(--rule);
     }
     .thi-row {
-        position: relative;
-        display: block;
-        padding: 22px 16px 22px 16px;
-        margin: 0 -16px;
-        border-bottom: 1px dashed rgba(191, 178, 155, 0.16);
+        padding: 40px 0;
         text-decoration: none;
         color: inherit;
         transition: background-color 0.25s ease;
-    }
-    /* Thin accent stripe on the left edge, hidden at rest. Slides + fades
-       in on hover; cheaper-looking but louder than nothing. Reserved at
-       opacity 0 so the row doesn't shift on hover. */
-    .thi-row::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 22px;
-        bottom: 22px;
-        width: 2px;
-        background: var(--accent);
-        opacity: 0;
-        transform: scaleY(0.4);
-        transform-origin: center;
-        transition:
-            opacity 0.25s ease,
-            transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
     .thi-row:hover,
     .thi-row:focus-visible {
         background-color: rgba(255, 111, 89, 0.04);
     }
-    .thi-row:hover::before,
-    .thi-row:focus-visible::before {
-        opacity: 1;
-        transform: scaleY(1);
-    }
-    .meta-line {
-        display: flex;
-        gap: 16px;
-        font-family: var(--mono);
-        font-size: 10px;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--text-dim);
-        margin-bottom: 8px;
-    }
-    .meta-line .idx {
-        color: var(--accent);
-    }
-    .meta-line time {
-        font-variant-numeric: tabular-nums;
+    .thi-row:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
     }
 
+    .meta {
+        grid-column: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding-top: 10px;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+    }
+    .body {
+        grid-column: 3;
+        max-width: var(--measure);
+    }
     .thi-row h2 {
-        font-family: var(--display);
-        font-size: clamp(22px, 3.4vw, 30px);
-        line-height: 1.05;
-        letter-spacing: 0.04em;
-        color: var(--text-bright);
-        margin: 0 0 6px;
-        /* bracket reveal on hover (reserve space at opacity 0) */
         position: relative;
+        font-family: var(--display);
+        font-size: clamp(28px, 3.4vw, 40px);
+        line-height: 1.02;
+        letter-spacing: 0.03em;
+        color: var(--text-bright);
+        margin: 0 0 14px;
+        text-wrap: balance;
         transition: color 0.25s;
     }
-    .thi-row h2::before,
-    .thi-row h2::after {
+    /* Bracket hangs in the gutter so the title's left edge never moves. */
+    .thi-row h2::before {
+        content: "[";
+        position: absolute;
+        right: calc(100% + 14px);
         color: var(--accent);
         opacity: 0;
-        transition: opacity 0.25s;
-    }
-    .thi-row h2::before {
-        content: "[ ";
-        margin-right: 2px;
-    }
-    .thi-row h2::after {
-        content: " ]";
-        margin-left: 2px;
+        transform: translateX(-8px);
+        transition:
+            opacity 0.25s,
+            transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
     .thi-row:hover h2,
     .thi-row:focus-visible h2 {
         color: var(--accent);
     }
     .thi-row:hover h2::before,
-    .thi-row:hover h2::after,
-    .thi-row:focus-visible h2::before,
-    .thi-row:focus-visible h2::after {
+    .thi-row:focus-visible h2::before {
         opacity: 1;
+        transform: none;
     }
-    .thi-row:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 6px;
-        border-radius: 2px;
+    .excerpt {
+        color: var(--text-prose);
+        font-size: 19px;
+        line-height: 1.6;
     }
 
-    .excerpt {
-        color: var(--text);
-        font-size: 14px;
-        line-height: 1.55;
-        max-width: 70ch;
+    @media (max-width: 900px) {
+        .thi-head {
+            grid-template-columns: minmax(0, 1fr);
+            row-gap: 24px;
+            padding-bottom: 32px;
+            margin-bottom: 8px;
+        }
+        .body {
+            grid-column: 1;
+        }
+        .meta {
+            flex-direction: row;
+            gap: 14px;
+            padding: 0 0 10px;
+        }
+        .thi-row {
+            padding: 28px 0;
+        }
+        .thi-row h2::before {
+            display: none;
+        }
+        .lede {
+            font-size: 20px;
+        }
+        .excerpt {
+            font-size: 16px;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .thi-row,
+        .thi-row h2,
+        .thi-row h2::before {
+            transition: none;
+        }
     }
 
     .empty {
