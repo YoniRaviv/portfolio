@@ -148,10 +148,11 @@ const isoUpdated = (post.data.updated ?? post.data.date).toISOString();
     text-wrap: balance;
   }
   .lede {
-    color: var(--text-prose);
-    font-size: 21px;
-    line-height: 1.55;
-    max-width: var(--measure);
+    color: var(--text-bright);
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1.4;
+    max-width: 40rem;
     text-wrap: balance;
   }
 
@@ -251,7 +252,7 @@ const isoUpdated = (post.data.updated ?? post.data.date).toISOString();
   }
   @media (max-width: 720px) {
     .prose :global(p) { font-size: 16px; }
-    .lede { font-size: 18px; }
+    .lede { font-size: 20px; }
   }
   .prose :global(h2) {
     font-family: var(--display);
