@@ -3,6 +3,7 @@
   --text: #BFB29B;
   --text-bright: #F4EEE2;
   --text-dim: #857a68;
+  --text-prose: #DED5C4;
   --accent: #FF6F59;
   --accent-soft: rgba(255, 111, 89, 0.18);
   --pad-x: clamp(20px, 4vw, 80px);
