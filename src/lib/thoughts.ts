@@ -10,12 +10,15 @@ export async function getPublishedThoughts(): Promise<CollectionEntry<'thoughts'
   return filtered.sort((a, b) => +b.data.date - +a.data.date);
 }
 
-export function readingTimeMinutes(body: string): number {
-  // Inline SVG diagrams are markup, not reading — counting their coordinates and
-  // attributes inflates the estimate badly on diagram-heavy posts.
+// Inline SVG diagrams are markup, not reading — counting their coordinates and
+// attributes inflates the count badly on diagram-heavy posts.
+export function proseWordCount(body: string): number {
   const prose = body.replace(/<svg[\s\S]*?<\/svg>/g, '');
-  const words = prose.trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / 220));
+  return prose.trim().split(/\s+/).filter(Boolean).length;
+}
+
+export function readingTimeMinutes(body: string): number {
+  return Math.max(1, Math.round(proseWordCount(body) / 220));
 }
 
 export function fmtDate(d: Date): string {
