@@ -460,6 +460,51 @@ To be fair, a new project started around the same time, and new projects move fa
 
 The best evidence against tools like this is [METR's study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/). 16 experienced developers did 246 tasks in their own repos, and AI made them 19% slower while they felt 20% faster. METR calls it early-2025 tools in one setting, and [now marks it out of date](https://metr.org/blog/2026-02-24-uplift-update/). I agree with the lesson anyway. Using AI inside your old workflow can feel fast and be slow. That's why this setup changes the workflow, so the evidence decides and not how fast it felt.
 
+## "Isn't this just a slop cannon?"
+
+Fair question. 22 times more PRs could just mean 22 times more slop. A PR count proves volume, not quality. So here's one real project from the first commit, with the numbers that would show slop if it were there.
+
+The project is a customer-support agent. It answers pre-sale questions (sizes, materials, shipping, personalization) inside our support desk, using each brand's knowledge base. It runs in one of three modes per site and question type. In Shadow it only logs. In Co-pilot it drafts a reply and a support agent decides. In Live it answers the customer. The move to Live isn't decided by an LLM judge. It's decided by the support team's own grades, against targets the business signed before we started.
+
+**The build**
+
+This wasn't a prompt wrapped in an API. It was the whole system:
+
+| Part | What it does |
+|---|---|
+| Infra | cloud runtime, networking, queues, deploys |
+| Backend | the agent, the router, and the integration with the support desk |
+| Back-office app | a web console where the support team reviews, grades and switches modes |
+| Observability | logs, traces and alerts on every run |
+| Evals | release gates that block a version that scores worse |
+| Golden set | real conversations labeled by the support team, versioned |
+| CI | tests and checks on every PR, plus a paid eval run when the agent changes |
+| Policy KB pipeline | turns support policies into knowledge the agent reads, with owner approval |
+
+| | |
+|---|---|
+| Empty repo → real customers | 7 weeks |
+| My merged PRs | 560 in 10 weeks, 449 of them before the first Live site |
+| Median PR | 313 lines |
+| Reverts | 0.3% |
+| Bugs people found after merge | 8. 5 filed as bugs, 3 caught by QA before the launch on every site |
+| Time to fix a filed bug | median about 4 hours, 4 of 5 fixed the same day |
+
+About 1 bug per 70 PRs, each fixed within hours.
+
+**The agent, graded by the support team** (first week of December, every graded conversation)
+
+| KPI | What it means | Target | Measured |
+|---|---|---|---|
+| Flow correct | answered, asked, or handed off when it should | 95% | **99%** |
+| Action correct | did the right thing in the right system | 90% | **98%** |
+| Good reply | correct, complete, and sounds like us | 90% | **89%** |
+| Coverage | pre-sale conversations the agent handled | 70% | **62%** |
+
+Two of four are well over target. Good reply sits right on the line: 94% and 91% on two days, 82% on the third. Coverage is 8 points short. Two weeks earlier, by a stricter count, it answered fewer than a third.
+
+That's the counter-argument. Slop isn't about how fast code ships. It's about whether anyone can tell what shipped. Here every reply has a grade, every wrong reply has a cause, and only the sites and question types that pass go Live. The rest stay in Co-pilot, where a person approves every reply. The gaps that remain are on a board with an owner, not hidden behind a demo.
+
 ## Where to start
 
 You don't need all of it. These are in order of cost.
