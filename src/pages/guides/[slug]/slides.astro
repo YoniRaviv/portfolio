@@ -1,0 +1,51 @@
+---
+// Dev only: the stage that `npm run guides:export` screenshots. Never built for production.
+import GuideSlides from '@/components/guides/GuideSlides.astro';
+import { getPublishedGuides, type Guide } from '@/lib/guides';
+import '@/styles/global.css';
+
+export async function getStaticPaths() {
+  if (import.meta.env.PROD) return [];
+  return (await getPublishedGuides()).map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+interface Props { guide: Guide }
+---
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>{Astro.props.guide.data.title} slides</title></head>
+  <body><GuideSlides guide={Astro.props.guide} />
+    <script>
+      // One WebGL context draws every still into an <img>, so the PDF export keeps them too.
+      import { createSceneRenderer } from '@/lib/scene-renderer';
+      import { stillZoom, type SceneId } from '@/components/guides/scenes';
+
+      const stills = [...document.querySelectorAll<HTMLImageElement>('img[data-scene]')];
+      const canvas = document.createElement('canvas');
+      const renderer = stills.length ? createSceneRenderer(canvas, { preserveDrawingBuffer: true }) : null;
+      for (const img of stills) {
+        if (!renderer) throw new Error('No WebGL, so the scene stills are missing.');
+        const { width, height } = img.getBoundingClientRect();
+        // Twice the size, then scaled down: the shader has no anti-aliasing.
+        const scene = img.dataset.scene as SceneId;
+        const zoom = stillZoom(scene);
+        renderer.draw(scene, 2, Number(img.dataset.cut), Math.round(width * 2 * zoom), Math.round(height * 2 * zoom));
+        const small = document.createElement('canvas');
+        small.width = Math.round(width);
+        small.height = Math.round(height);
+        const ctx = small.getContext('2d')!;
+        ctx.imageSmoothingQuality = 'high';
+        const [w, h] = [small.width * zoom, small.height * zoom];
+        ctx.drawImage(canvas, (small.width - w) / 2, (small.height - h) / 2, w, h);
+        img.src = small.toDataURL('image/jpeg', 0.94);
+        await img.decode();
+      }
+      document.documentElement.dataset.ready = '';
+    </script>
+  </body>
+</html>
+<style is:global>
+  @page { size: 1080px 1350px; margin: 0; }
+  html, body { width: 1080px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1080px; break-after: page; break-inside: avoid; }
+  .slide:last-child { break-after: auto; }
+</style>

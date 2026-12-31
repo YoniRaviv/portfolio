@@ -12,5 +12,6 @@ export {
   websiteSchema,
   blogPostingSchema,
   blogIndexSchema,
+  guideSchema,
 } from './seo';
 export type * from './_types';

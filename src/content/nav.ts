@@ -7,4 +7,5 @@ export const navLinks: NavLink[] = [
   { href: '#how',     label: 'How',     anchor: 'how' },
   { href: '#contact', label: 'Contact', anchor: 'contact' },
   { href: '/thoughts', label: 'Thoughts', external: true },
+  { href: '/guides', label: 'Guides', external: true },
 ];

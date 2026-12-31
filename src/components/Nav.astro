@@ -1,8 +1,12 @@
 ---
 import { Image } from "astro:assets";
 import logo from "@/assets/logo-yr-orange.png";
-import { navLinks } from "@/content";
+import { navLinks as allLinks } from "@/content";
+import { getPublishedGuides } from "@/lib/guides";
 
+// No point linking to an empty page: Guides appears once one is published.
+const hasGuides = (await getPublishedGuides()).length > 0;
+const navLinks = allLinks.filter((l) => l.href !== "/guides" || hasGuides);
 const internalLinks = navLinks.filter((l) => !l.external);
 const externalLinks = navLinks.filter((l) => l.external);
 const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
@@ -156,6 +160,7 @@ const toHref = (href: string) => (isHome || !href.startsWith('#') ? href : `/${h
         align-items: center;
     }
     nav.top ul a {
+        white-space: nowrap;
         color: var(--text-bright);
         text-decoration: none;
         opacity: 0.7;
@@ -458,12 +463,12 @@ const toHref = (href: string) => (isHome || !href.startsWith('#') ? href : `/${h
         transform: none;
     }
 
-    @media (max-width: 1100px) {
+    @media (max-width: 1200px) {
         nav.top ul {
-            gap: 24px;
+            gap: 14px;
         }
     }
-    @media (max-width: 720px) {
+    @media (max-width: 1100px) {
         nav.top {
             padding: 10px var(--pad-x);
         }

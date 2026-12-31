@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/guides/GuideSlides.astro"
+        ],
+        "createdAt": "2026-12-31T10:46:34.731Z",
+        "reason": "Agent decided: src is filled at runtime by slides.astro with WebGL stills; route is dev-only and the export waits for every image to decode"
+      }
+    ]
+  }
+}

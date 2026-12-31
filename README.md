@@ -22,6 +22,7 @@ npm run dev        # dev server with HMR
 | `npm run build` | Build the static site to `dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm run typecheck` | Type-check with `astro check` |
+| `npm run guides:export <slug>` | Export a guide's slides to `exports/` (PNGs for X, PDF for LinkedIn). Needs Chrome installed |
 
 ## Structure
 
