@@ -1,0 +1,428 @@
+kind: scenes
+title: Game look dictionary
+description: Your game looks wrong and you can’t say why? Find the problem, get the right word and paste the prompt into your AI. Move across each picture to see the fix off and on.
+headline: [Game look, dictionary]
+date: 2026-12-31
+draft: false
+note: Each scene is a small, simplified version of the effect, drawn live. Costs are typical for a browser game, so measure them in yours.
+items:
+  - name: "Procedural noise"
+    problem: "My surfaces look too clean, or the texture visibly repeats"
+    keywords: tiling tiled pattern repeating bland boring rock terrain grass lumps mountain mountains copy pasted random static clean ground floor sand clouds natural organic variation
+    group: Surfaces
+    scene: procedural-noise
+    cost: Free if baked
+    meaning: "Random patterns made by maths instead of drawn by hand. They look natural because the randomness is smooth."
+    use: "Rock, rust, moss, clouds, uneven ground, or anything that looks too clean or repeats."
+    avoid: "Everything starts to look like the same blobs. Mix sizes, and add detail placed by hand."
+    prompt: "My metal and ground look too clean and the texture repeats. Break them up with two scales of procedural noise: large faded patches and fine speckle. Bake it to a texture so it costs nothing while playing."
+    without: "Smooth"
+    with: "Noise"
+  - name: "Normal mapping"
+    problem: "My walls and objects look flat, with no small detail"
+    keywords: bumps bumpy dents brick wood scratches depth blocky cracks tiny detail engraved stone surface relief embossed sticker smooth grooves
+    group: Surfaces
+    scene: normal-mapping
+    cost: Low
+    meaning: "Fakes small bumps and dents by changing how light hits a flat surface. The shape itself does not change."
+    use: "Rivets, scratches, bark, panel lines and brick: any detail too small to model."
+    avoid: "The outline stays flat, so big shapes seen from the side still need real geometry."
+    prompt: "My walls and crates look flat. Add normal maps for seams, rivets and scratches. Keep the meshes simple and the strength subtle."
+    without: "Flat"
+    with: "Normal map"
+  - name: "Roughness map"
+    problem: "Everything looks like plastic"
+    keywords: shiny glossy fake toy dull wet material realistic puddle pavement dry reflect same shine shininess sheen waxy matte uniform
+    group: Surfaces
+    scene: roughness-map
+    cost: Low
+    meaning: "Says which parts of a surface are shiny and which are dull. Low roughness is a mirror, high roughness is chalk."
+    use: "Almost always. Varied roughness is the quickest way to stop things looking like plastic."
+    avoid: "One value over a whole object is what makes it look fake."
+    prompt: "Everything looks like plastic because it is all equally shiny. Give each material a roughness map: wet spots near 0.05, worn areas around 0.4, dry areas around 0.85."
+    without: "One value"
+    with: "Varied"
+  - name: "Metalness"
+    problem: "My metal doesn’t look like metal"
+    keywords: steel gold copper iron silver sword armour grey black car coin coins metallic chrome plastic painted paint shield bronze
+    group: Surfaces
+    scene: metalness
+    cost: Low
+    meaning: "Says whether a surface is metal. Metal has almost no colour of its own: it tints whatever it reflects. Together with roughness it forms PBR, physically based rendering."
+    use: "Copper, steel, foil, worn paint with bare metal showing through."
+    avoid: "Set it to 0 or 1, rarely in between. Metal with nothing to reflect looks black."
+    prompt: "My metal looks like grey plastic. Use PBR materials: metalness 1 and roughness about 0.25 for metal, metalness 0 for everything else. Add an environment map so the metal has something to reflect."
+    without: "Plastic"
+    with: "Metal"
+  - name: "Decals"
+    problem: "Every crate and wall looks the same"
+    keywords: copy identical repeated duplicate stain crack poster logo graffiti blood dirt bullet hole splat splats tyre tire marks clean sticker stickers walls dirty worn scorch footprints signs
+    group: Surfaces
+    scene: decals
+    cost: Low
+    meaning: "Stickers projected onto surfaces: paint, stains, cracks, posters, puddles."
+    use: "Giving the same crate or wall a history without making a new texture."
+    avoid: "Too many overlapping decals slow phones down. They also flicker if they sit exactly on the surface."
+    prompt: "My crates and walls all look identical. Add decals to break them up: worn stripes, stains, cracks and rust drips. Pack them all in one texture and keep overlaps low."
+    without: "Clean"
+    with: "Decals"
+  - name: "Fur shells"
+    problem: "My animal looks smooth instead of furry"
+    keywords: hair fluffy dog cat bear creature carpet fuzz fuzzy bald grass wool rug moss plush coat
+    group: Surfaces
+    scene: fur-shells
+    cost: Medium to high
+    meaning: "Draws the body many times in thin layers, each with small dots. Together they look like strands. Fur cards are the alternative: flat strips with hair painted on them."
+    use: "Short, dense fur seen up close."
+    avoid: "Every layer is drawn again, so use fewer from far away. Shells look thin at the outline, so add cards on the tail and ears."
+    prompt: "My animal’s fur looks painted on. Add shell fur with 16 layers close up and 6 far away, plus fur cards on the tail and ears. Go from dark roots to lighter tips."
+    without: "Painted fur"
+    with: "Shell fur"
+  - name: "Subsurface scattering"
+    problem: "Skin, ears and leaves look like solid clay"
+    keywords: face wax rubber dead leaf candle human translucent mannequin plastic pink pinkish ear glow through jelly flesh hand
+    group: Surfaces
+    scene: subsurface-scattering
+    cost: Low if faked
+    meaning: "Light enters a thin material, bounces inside and comes out again, so it glows from within."
+    use: "Ears, skin, leaves, wax and paper with a light behind them."
+    avoid: "It does nothing for metal or concrete, and too much turns skin into wax."
+    prompt: "Skin and ears look like solid clay when a light is behind them. Fake subsurface scattering on the thin parts only: a warm red glow based on thickness."
+    without: "Off"
+    with: "On"
+  - name: "Ambient occlusion"
+    problem: "Objects look like they float above the ground"
+    keywords: floating hover hovering grounded corner contact pasted disconnected crevice crevices gap gaps touching touch corners darkness sits sitting furniture underneath hovers
+    group: Light
+    scene: ambient-occlusion
+    cost: Free if baked
+    meaning: "Darkens corners, cracks and the spots where things touch, because less light reaches them."
+    use: "Objects look like they float, or a scene feels flat in soft light."
+    avoid: "Too much gives dirty black outlines around everything."
+    prompt: "My objects look like they float. Add ambient occlusion so corners and contact points get darker. Bake it for static objects, use subtle screen-space AO for moving ones, and avoid dark halos."
+    without: "Off"
+    with: "On"
+  - name: "Soft directional shadows"
+    problem: "My shadows have hard, fake-looking edges"
+    keywords: sharp jagged pixelated sun sunlight moon outdoor razor edge edges blocky crisp cast casting shadow missing outside
+    group: Light
+    scene: soft-directional-shadows
+    cost: Medium to high
+    meaning: "Shadows from one distant light such as the moon. They are sharp near the object and blur further away."
+    use: "Outdoor scenes with a sun or moon, and whenever the player must judge height or distance."
+    avoid: "Each shadow light draws the scene again. Keep it to one and bake the rest."
+    prompt: "My shadows look hard and fake. Use one directional light with soft shadows that blur with distance. Limit the shadow area to what is near the camera."
+    without: "Hard"
+    with: "Soft"
+  - name: "Global illumination"
+    problem: "My shadows are pure black and the room feels lifeless"
+    keywords: dark bounce indirect interior indoor separate disconnected ambient pitch room rooms tint spill colour color wall lamp cave unlit corners
+    group: Light
+    scene: global-illumination
+    cost: Free if baked
+    meaning: "Light bounces. A bright wall throws its colour onto everything near it, and shadows are never fully black."
+    use: "Any scene that feels like separate objects instead of one place."
+    avoid: "Doing it live is expensive. Bake it into lightmaps, and remember baked light stays on when a lamp dies."
+    prompt: "My room looks like separate objects and its shadows are pure black. Add global illumination baked into lightmaps, so bright walls tint what is near them. Don’t calculate it live."
+    without: "Direct only"
+    with: "With bounce"
+  - name: "Key, fill and rim light"
+    problem: "My character looks flat, like a cut-out"
+    keywords: portrait cinematic lighting cutscene hero dull lifeless face passport selfie model showcase selection screen dramatic boring harsh
+    group: Light
+    scene: key-fill-and-rim-light
+    cost: Low
+    meaning: "The classic three-light setup. The key is the main light, the fill softens the shadows, the rim separates the subject from the background."
+    use: "Characters, cutscenes and any shot that should look like cinema."
+    avoid: "Fill as strong as the key makes everything flat again."
+    prompt: "My character looks flat. Use three-point lighting: a warm key light from one side, a weak cool fill from the other and a thin rim light from behind. Make the key about 8 times stronger than the fill."
+    without: "One flat light"
+    with: "Three lights"
+  - name: "Fresnel rim light"
+    problem: "My character disappears in the dark"
+    keywords: night invisible hidden lost player black edge glow ghost shield bubble hologram outline edges sides force field aura shimmer
+    group: Light
+    scene: fresnel-rim-light
+    cost: Almost free
+    meaning: "Brightens the edges of an object where its surface turns away from you, which draws a glowing outline."
+    use: "A dark character disappears into a dark background."
+    avoid: "Even glow on all sides looks like a hologram. Favour the side facing a light."
+    prompt: "My character disappears against dark backgrounds. Add a subtle Fresnel rim light to it, stronger on the side facing the light. It must not glow evenly like a hologram."
+    without: "Off"
+    with: "On"
+  - name: "Silhouette and value contrast"
+    problem: "I keep losing the character in a busy background"
+    keywords: blends blend camouflage readable visibility clutter messy enemy find mush background grey gray black white stand out recognise shape spot guy camouflaged
+    group: Light
+    scene: silhouette-and-value-contrast
+    cost: Free
+    meaning: "Value means how light or dark something is. If a character reads as a solid shape against a lighter or darker background, players find it instantly."
+    use: "Every scene. Squint at a screenshot: if you lose the hero, fix the values first."
+    avoid: "Colour alone does not separate things in the dark."
+    prompt: "My character blends into the background. Check the value contrast: turn a screenshot to greyscale and make sure the character reads clearly from every camera position. Fix it with light, not with an outline."
+    without: "Lost"
+    with: "Readable"
+  - name: "Toon shading"
+    problem: "I want it to look drawn, not realistic"
+    keywords: cartoon anime comic cel stylised stylized style hand-drawn borderlands zelda gradient gradients outline flat comics cute manga ghibli
+    group: Light
+    scene: toon-shading
+    cost: Low
+    meaning: "Light falls in a few flat steps instead of a smooth fade, so 3D looks drawn. Also called cel shading."
+    use: "A stylised look that stays readable, and small teams who can’t make realistic textures."
+    avoid: "It shows every lump in the model, so keep shapes clean. Use the same steps on every object in the scene."
+    prompt: "My game looks like generic 3D and I want it to look drawn. Add toon shading with two flat light steps plus one tinted shadow colour, and hard edges between them. Use the same steps on every object."
+    without: "Smooth"
+    with: "Toon"
+  - name: "Planar reflection"
+    problem: "My puddle or polished floor doesn’t reflect anything"
+    keywords: mirror lake river water marble bathroom pond pool still upside
+    group: Reflections and water
+    scene: planar-reflection
+    cost: High
+    meaning: "A true mirror image on a flat surface, made by drawing the scene a second time from below."
+    use: "One flat, important mirror: still water, a polished floor, a big puddle."
+    avoid: "It doubles the drawing work and only works on flat surfaces. Use screen-space or baked reflections elsewhere."
+    prompt: "My puddle doesn’t reflect anything. Use a planar reflection for this one flat surface at half resolution. Leave small objects out of it, and blur it slightly."
+    without: "Off"
+    with: "On"
+  - name: "Screen-space reflections"
+    problem: "My wet streets don’t look wet"
+    keywords: rain rainy road asphalt shiny neon city reflect wet floor slow cheap signs puddle puddles tiles
+    group: Reflections and water
+    scene: screen-space-reflections
+    cost: Medium
+    meaning: "Reflections built from what is already on screen. Usually called SSR."
+    use: "Wet streets and shiny floors where the mirror does not have to be perfect."
+    avoid: "It cannot reflect what is off screen, so reflections vanish near the edges. Fade them out softly."
+    prompt: "My wet street doesn’t look wet. Add screen-space reflections to the wet ground only, blurred by roughness and faded at the screen edges. Fall back to the environment map."
+    without: "Off"
+    with: "On"
+  - name: "Ray tracing"
+    problem: "My shiny objects reflect the wrong things"
+    keywords: mirror chrome rtx realistic glass ball car wrong vanish vanishes offscreen camera refraction bend bends accurate missing disappear
+    group: Reflections and water
+    scene: ray-tracing
+    cost: Very high
+    meaning: "Follows rays of light through the scene, so reflections and shadows are correct. Path tracing goes further and follows every bounce, as Blender’s Cycles does."
+    use: "Film-quality renders, trailers and baking light in advance."
+    avoid: "Not realistic for a full browser game. If you ask for it, you may get something slow. Ask for baked light, SSR and good AO instead."
+    prompt: "My shiny objects don’t reflect what is around them. I want the ray-traced look without live ray tracing. Match it with baked light, screen-space reflections and a reflection probe in each room."
+    without: "Fake reflection"
+    with: "Traced"
+  - name: "Water caustics"
+    problem: "My pool floor looks dead, with no moving light"
+    keywords: underwater sea ocean swimming aquarium ripple wiggly wavy dancing pattern seabed bottom blue shimmer lines
+    group: Reflections and water
+    scene: water-caustics
+    cost: Low
+    meaning: "The dancing bright lines on the bottom of a pool, where waves focus the light."
+    use: "Shallow clear water in strong light, or walls beside it."
+    avoid: "It looks wrong in dark, muddy or deep water, or with no strong light."
+    prompt: "My pool floor looks dead. Project an animated caustics texture onto the floor and nearby walls. Fade it with depth and keep it slow."
+    without: "Off"
+    with: "On"
+  - name: "Volumetric fog"
+    problem: "My lamps light the ground, but I can’t see the beams"
+    keywords: headlamp headlight flashlight spotlight searchlight torch lantern sun ray god rays shaft beam air above dust mist sunbeam sunbeams window windows cone dusty smoke smoky haze projector lighthouse visible
+    group: Air and glow
+    scene: volumetric-fog
+    cost: Medium to high
+    meaning: "Fog that catches light, so you can see the beams themselves."
+    use: "Searchlights, street lamps, god rays, and showing depth or danger."
+    avoid: "Expensive at full resolution, and thick fog hides the game. Use simple glowing cones for small lamps."
+    prompt: "My lamps light the ground but the beams are invisible. Add volumetric fog so the beams show in the air. Render it at half resolution with slow drifting noise, and keep the ground readable."
+    without: "Off"
+    with: "On"
+  - name: "Atmospheric perspective"
+    problem: "My world looks small and has no depth"
+    keywords: distance horizon far away background mountain skyline scale huge big flat landscape hill hills near close haze hazy miniature tiny crisp mountains sense
+    group: Air and glow
+    scene: atmospheric-perspective
+    cost: Almost free
+    meaning: "Distant things fade towards the colour of the air, so the eye reads depth."
+    use: "Skylines, long streets, anywhere that should feel huge."
+    avoid: "Fog that is too close or too thick makes the world look small and grey."
+    prompt: "My world looks small because far things are as sharp and dark as near ones. Add atmospheric perspective: each layer further back gets lighter and bluer. Keep the play area clear."
+    without: "Off"
+    with: "On"
+  - name: "Emissive and bloom"
+    problem: "My neon signs and lamps don’t look like they glow"
+    keywords: glowing bright led laser lava screen magic light bulb lasers sign glows sword fire crystal shine radiate dull
+    group: Air and glow
+    scene: emissive-and-bloom
+    cost: Medium
+    meaning: "Emissive makes a surface glow by itself. Bloom adds the soft halo around it. They work as a pair."
+    use: "Neon, screens, sparks, lamps, eyes: anything that should feel bright."
+    avoid: "If everything glows, nothing does. Bloom on white walls looks blurry, not bright."
+    prompt: "My neon signs look painted instead of lit. Make them emissive and add bloom with a high threshold and a small radius. Nothing else in the scene should glow."
+    without: "Emissive only"
+    with: "With bloom"
+  - name: "Depth of field"
+    problem: "Everything is equally sharp, so nothing stands out"
+    keywords: blur blurry background focus camera cinematic cutscene photo menu subject portrait sharp behind foreground lens phone macro
+    group: Camera and finish
+    scene: depth-of-field
+    cost: Medium
+    meaning: "Blurs whatever is not in focus, like a real camera lens. Small lights turn into soft discs, called bokeh."
+    use: "Cutscenes, menus, close-ups, and pointing the eye at one thing."
+    avoid: "During play it hides things the player needs and can cause discomfort."
+    prompt: "My cutscene is sharp everywhere, so nothing stands out. Add depth of field: focus on the character’s eyes and blur the background strongly. Switch it off when the player gets control."
+    without: "All sharp"
+    with: "Focused"
+  - name: "Tone mapping"
+    problem: "My bright lights turn into flat white patches"
+    keywords: overexposed blown burned washed too bright exposure hdr sun blobs clip clips harsh highlights sunny blinding detail explosion
+    group: Camera and finish
+    scene: tone-mapping
+    cost: Almost free
+    meaning: "Squeezes very bright light into what a screen can show, so lamps keep their colour instead of turning into flat white patches."
+    use: "Always, once per frame, at the end. ACES and AgX are the common choices."
+    avoid: "ACES adds contrast and shifts bright colours. Pick one early, because changing it later changes every scene."
+    prompt: "My bright lights turn into flat white patches. Add AgX tone mapping at the end of the frame, set the exposure for each scene, and check that lamps keep their colour at full brightness."
+    without: "Clipped"
+    with: "Tone mapped"
+  - name: "Colour grading"
+    problem: "My game has no mood, and the assets don’t match"
+    keywords: color atmosphere palette bland dull grey filter vibe inconsistent style default desert tone feeling warm cold scary cosy together mismatched packs
+    group: Camera and finish
+    scene: colour-grading
+    cost: Almost free
+    meaning: "A final colour adjustment over the whole picture, usually stored in a small table called a LUT. It sets the mood."
+    use: "Giving each level its own feeling, and making all assets look like one world."
+    avoid: "Do it last. It cannot rescue bad lighting."
+    prompt: "My game has no mood and the assets look like they come from different games. Add colour grading with one LUT: warm highlights and cool shadows. Do it last, once the lighting is right."
+    without: "Ungraded"
+    with: "Graded"
+  - name: "Film grain and vignette"
+    problem: "My dark sky shows ugly stripes"
+    keywords: banding bands gradient lines night cinematic film movie grainy grain digital old vhs horror corners stripe steps noise
+    group: Camera and finish
+    scene: film-grain-and-vignette
+    cost: Almost free
+    meaning: "Grain adds fine moving noise. A vignette darkens the corners. A related effect, chromatic aberration, splits colours at the edges."
+    use: "A little grain hides banding in dark skies and ties the image together."
+    avoid: "Use so little that nobody notices. Strong effects look like a cheap filter, and some players find them uncomfortable."
+    prompt: "My dark sky shows visible bands. Add very subtle film grain to hide them, and a soft vignette. Give players a setting to turn both off."
+    without: "Off"
+    with: "On, exaggerated"
+  - name: "Leading lines"
+    problem: "Players don’t see the way forward"
+    keywords: lost path where go exit direction route navigate stuck level corridor hallway composition pull eyes eye guide draw attention wander toward
+    group: Guiding the player
+    scene: leading-lines
+    cost: Free
+    meaning: "Rows, paths, pipes and edges that point at the place you want the player to go."
+    use: "Exits and goals the player keeps missing, and big open areas with no obvious way forward."
+    avoid: "Lines only help when there is a choice. In a single corridor they do nothing, and lines that point nowhere confuse."
+    prompt: "Players miss the exit in this area. Use leading lines: arrange the props and floor markings so they converge on it. Remove anything that points somewhere else."
+    without: "Scattered"
+    with: "Leading"
+  - name: "Signal colour"
+    problem: "Players can’t tell what they can use or climb"
+    keywords: color interact interactive climbing ledge door switch lever button usable yellow paint barrel barrels dangerous harmless danger explosive climbable breakable blend decoration useable
+    group: Guiding the player
+    scene: signal-colour
+    cost: Free
+    meaning: "One colour that always means the same thing, such as ‘you can climb this’. Players learn it once and then spot it everywhere."
+    use: "Ledges, doors, switches, pickups: anything the player can use."
+    avoid: "Never put that colour on decoration. Colour alone fails colour-blind players, so add a shape or an icon too."
+    prompt: "Players can’t tell what they can use. Pick one signal colour and put it only on things they can interact with. Remove it from everything else, and give those things a distinct shape as well."
+    without: "All the same"
+    with: "One colour"
+  - name: "Landmark"
+    problem: "Players get lost in my level"
+    keywords: orientation map open world navigate wander confused where am street identical everywhere same direction tower recognise circles north
+    group: Guiding the player
+    scene: landmark
+    cost: Low
+    meaning: "One tall or unusual thing you can see from far away. Players use it to know where they are and where to go."
+    use: "Open levels, hubs and long journeys."
+    avoid: "If everything stands out, nothing does. Use one per area, and keep the view to it clear."
+    prompt: "Players get lost in this level. Add one landmark that is taller than everything else, with its own silhouette and a light on top. Keep it visible from the start and from every main path."
+    without: "No landmark"
+    with: "One landmark"
+  - name: "Light as a guide"
+    problem: "Players walk past the right door"
+    keywords: exit dark path attention miss notice ignore wrong way corridor door doorway cave room hallway correct testers entrance lit
+    group: Guiding the player
+    scene: light-as-a-guide
+    cost: Low
+    meaning: "Players walk towards light. Make the right way brighter than everything around it."
+    use: "Exits, main paths and important objects, mostly in dark places."
+    avoid: "A bright dead end feels like a trick. Check that the brightest spot on screen is the one that matters."
+    prompt: "Players walk past the right door. Use light as a guide: put a warm light on that door that spills onto the floor, and dim the others. The exit must be the brightest thing on screen."
+    without: "Even light"
+    with: "Lit exit"
+  - name: "Shape language"
+    problem: "All my characters and enemies feel the same"
+    keywords: friend villain boss design personality different apart similar evil good friendly threatening scary cute round blobs spiky looks type silhouette
+    group: Guiding the player
+    scene: shape-language
+    cost: Free
+    meaning: "Shapes carry a feeling before any detail does. Round reads friendly, square reads solid, sharp reads dangerous."
+    use: "Telling friends, heavies and threats apart at a glance."
+    avoid: "It is a habit, not a law. Mix shapes on purpose, for example a cute round enemy, and check that each outline is still different."
+    prompt: "My characters all feel the same. Redesign them with shape language: round for the friend, square for the tank, sharp triangles for the enemy. Each must be recognisable as a black silhouette."
+    without: "All alike"
+    with: "Round, square, sharp"
+  - name: "Telegraphing"
+    problem: "Players say the attacks feel unfair"
+    keywords: boss enemy dodge warning cheap death die trap sudden react hard spikes spike shoot nowhere hits hit wind signal attack instantly unavoidable
+    group: Guiding the player
+    scene: telegraphing
+    cost: Low
+    meaning: "A clear warning before an attack lands, so the player has time to react."
+    use: "Boss attacks, traps, falling objects and explosions."
+    avoid: "The same warning must always mean the same thing. Too short feels unfair, too long feels slow."
+    prompt: "Attacks in my game feel unfair because they come without warning. Telegraph them: show a red circle on the ground that fills up over 0.8 seconds. The damage area must match the circle exactly."
+    without: "No warning"
+    with: "Warning"
+  - name: "Highlight outline"
+    problem: "Players miss the items they should pick up"
+    keywords: loot pickup collect key coin select hover object notice grab selected selection unit pick item items targeted aiming which
+    group: Guiding the player
+    scene: highlight-outline
+    cost: Low
+    meaning: "A bright line around an object that says ‘you can use this’."
+    use: "Small pickups in busy rooms, and showing which object is selected."
+    avoid: "If everything is outlined, the room turns into a menu. Show it only when the player is near or aiming at it."
+    prompt: "Players miss the items they should pick up. Add a highlight outline to the closest one, only within 2 metres. Fade it in over 100 ms, and never outline more than one item."
+    without: "Off"
+    with: "On"
+  - name: "Squash and stretch"
+    problem: "Jumps and landings feel stiff"
+    keywords: jump jumping land animation bounce weight lifeless movement robotic floaty ball bouncing bounces stiff rigid box jelly slime cartoony lively wooden
+    group: Motion and impact
+    scene: squash-and-stretch
+    cost: Almost free
+    meaning: "Objects flatten when they hit something and stretch when they move fast. It gives them weight and life."
+    use: "Jumps, landings, bouncing objects and buttons."
+    avoid: "Keep the volume the same: wider means shorter. Hard things like metal should barely change."
+    prompt: "Jumps in my game feel stiff. Add squash and stretch: stretch 15% on take-off, squash 25% on landing, and recover in 150 ms. Keep the volume constant and don’t change the collider."
+    without: "Stiff"
+    with: "Squash"
+  - name: "Impact particles"
+    problem: "Hits feel weak"
+    keywords: impact punch hitting attack weapon sword gun shooting explosion juice feedback satisfying boring dust oomph landing hit hits enemies bullets sparks debris flash nothing
+    group: Motion and impact
+    scene: impact-particles
+    cost: Low
+    meaning: "A short burst of dust and sparks at the exact point of a hit."
+    use: "Landings, hits, breaking objects and collecting things."
+    avoid: "Too many hide the action. Keep them short, and make bigger hits throw more."
+    prompt: "Hits in my game feel weak. Add impact particles at the exact contact point: a ring of 12 dust puffs and 15 sparks, gone within half a second. Reuse them from a pool."
+    without: "Bare hit"
+    with: "Dust and sparks"
+  - name: "Level of detail"
+    problem: "My game slows down when there is a lot on screen"
+    keywords: lag laggy fps performance frame rate optimize stutter triangles polygons many objects tanks city trees faraway frames slow slows crowd view crash heavy fan models
+    group: Speed
+    scene: level-of-detail
+    cost: Saves time
+    meaning: "Swaps a detailed model for a simpler one when it is far away. Usually called LOD."
+    use: "Anything that appears many times or can be seen from far off."
+    avoid: "A sudden swap is visible as popping. Blend between versions, and keep the outline the same."
+    prompt: "My game slows down when many objects are on screen. Create three levels of detail for each prop: full, 40% and 10% of the triangles. Keep the silhouette and cross-fade the swap."
+    without: "Close version"
+    with: "Far version"

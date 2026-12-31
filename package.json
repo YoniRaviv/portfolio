@@ -11,7 +11,8 @@
     "astro": "astro",
     "typecheck": "astro check",
     "cf-preview": "astro build && wrangler dev",
-    "deploy": "astro build && wrangler deploy"
+    "deploy": "astro build && wrangler deploy",
+    "guides:export": "node scripts/export-guide.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.9",
@@ -32,6 +33,7 @@
   },
   "devDependencies": {
     "@types/three": "^0.170.0",
+    "playwright-core": "^1.65.2",
     "wrangler": "^4.95.0"
   }
 }

@@ -1,0 +1,157 @@
+---
+import type { Guide } from '@/lib/guides';
+import { guideMarkdown, itemId } from '@/lib/guides';
+
+interface Props { data: Extract<Guide['data'], { kind: 'scenes' }> }
+const { data } = Astro.props;
+const groups = [...Map.groupBy(data.items, (i) => i.group)];
+const first = data.items[0]!;
+---
+<div class="layout">
+  <div class="stage" data-stage>
+    <canvas aria-hidden="true"></canvas>
+    <p class="message" data-message>Loading the scene…</p>
+    <input type="range" min="0" max="100" value="50" aria-label="Move the divider between the effect off and on" />
+    <div class="bar" aria-hidden="true"><svg viewBox="0 0 28 12" width="28" height="12"><path d="M7 1L2 6L7 11M21 1L26 6L21 11" fill="none" stroke="currentColor" stroke-width="2" /></svg></div>
+    <span class="label" data-label>{first.without}</span>
+    <span class="label on" data-label>{first.with}</span>
+    <div class="jump">
+      <select aria-label="Jump to a term">
+        {groups.map(([group, items]) => (
+          <optgroup label={group}>{items.map((i) => <option value={itemId(i.name)}>{i.name}</option>)}</optgroup>
+        ))}
+      </select>
+      <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1L6 6L11 1" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
+    </div>
+    <button type="button" class="again" data-find-again>New search</button>
+  </div>
+
+  <div class="list">
+    {groups.map(([group, items]) => (
+      <section>
+        <h2>{group}</h2>
+        {items.map((item) => (
+          <article id={itemId(item.name)} data-scene={item.scene} data-off={item.without} data-on={item.with}>
+            <p class="problem">{item.problem}</p>
+            <h3><a href={`#${itemId(item.name)}`}>{item.name}</a></h3>
+            <p class="meaning">{item.meaning}</p>
+            <dl>
+              <dt>Use it for</dt><dd>{item.use}</dd>
+              <dt>Watch out</dt><dd>{item.avoid}</dd>
+              <dt>Cost</dt><dd>{item.cost}</dd>
+            </dl>
+            <div class="prompt">
+              <blockquote>{item.prompt}</blockquote>
+              <button type="button" data-copy={item.prompt}>Copy prompt</button>
+            </div>
+          </article>
+        ))}
+      </section>
+    ))}
+    <div class="end">
+      {data.note && <p>{data.note}</p>}
+      <button type="button" data-copy={guideMarkdown(data)}>Copy all as Markdown</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { mountSceneStage } from '@/lib/scene-stage';
+  mountSceneStage();
+</script>
+
+<style>
+  .layout { --nav: 76px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+
+  .stage {
+    --cut: 50%;
+    position: sticky;
+    top: var(--nav);
+    z-index: 2;
+    height: calc(100svh - var(--nav));
+    overflow: hidden;
+    background: var(--panel-without);
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .message { position: absolute; inset: 0; display: grid; place-items: center; padding: 32px; text-align: center; font-size: 19px; color: var(--text-prose); }
+  .message[hidden] { display: none; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+
+  .bar { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 2px; margin-left: -1px; background: var(--text-bright); pointer-events: none; }
+  .bar svg { position: absolute; top: 50%; left: 50%; width: 52px; height: 36px; padding: 12px; margin: -18px -26px; color: var(--main); background: var(--text-bright); }
+  input:focus-visible ~ .bar, input:focus-visible ~ .bar svg { background: var(--accent); }
+
+  .label {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 8px 14px 6px;
+    font: 400 28px/1 var(--display);
+    letter-spacing: 0.03em;
+    color: var(--text-bright);
+    background: var(--main);
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .label.on { left: auto; right: 20px; color: var(--main); background: var(--accent); }
+  .label.gone { opacity: 0; }
+
+  .jump { position: absolute; left: 20px; bottom: 20px; max-width: calc(100% - 200px); color: var(--text-bright); }
+  select {
+    width: 100%;
+    height: 46px;
+    padding: 0 44px 0 16px;
+    font: 500 15px var(--mono);
+    color: inherit;
+    background: var(--main);
+    border: 1px solid rgba(191, 178, 155, 0.4);
+    border-radius: 0;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  select:hover { border-color: var(--accent); }
+  .jump svg { position: absolute; right: 16px; top: 20px; color: var(--accent); pointer-events: none; }
+
+  .again { position: absolute; right: 20px; bottom: 20px; height: 46px; margin: 0; background: var(--main); }
+
+  .list { padding: 0 var(--pad-x) 45vh clamp(28px, 4vw, 72px); }
+  h2 { padding: 88px 0 12px; font: 400 32px/1 var(--display); letter-spacing: 0.03em; color: var(--text); }
+  section:first-child h2 { padding-top: 24px; }
+  article { padding: 40px 0 48px; border-top: 1px solid rgba(191, 178, 155, 0.25); scroll-margin-top: 16vh; }
+  h3 { font: 400 clamp(44px, 4.4vw, 68px)/0.92 var(--display); text-wrap: balance; }
+  h3 a { color: var(--text-dim); text-decoration: none; transition: color 0.25s; }
+  article:not(.active) h3 a:hover { color: var(--text-bright); }
+  .active h3 a { color: var(--accent); }
+  .problem { max-width: 34rem; margin-bottom: 14px; font-size: 21px; line-height: 1.35; color: var(--text-bright); text-wrap: balance; }
+  .meaning { max-width: 34rem; margin-top: 16px; font-size: 19px; line-height: 1.45; color: var(--text-prose); }
+  dl { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 10px 16px; max-width: 36rem; margin: 24px 0 0; font-size: 17px; line-height: 1.45; }
+  dt { color: var(--text); }
+  dd { margin: 0; color: var(--text-prose); }
+  .prompt { max-width: 36rem; margin-top: 28px; padding: 20px; background: var(--panel-with); }
+  blockquote { margin: 0; font: 400 15px/1.6 var(--mono); color: var(--text-bright); }
+  button { margin-top: 16px; padding: 11px 14px; font: 500 14px/1.4 var(--mono); color: var(--accent); background: none; border: 1px solid currentColor; }
+  button:hover { color: var(--main); background: var(--accent); }
+  .end { padding-top: 32px; font-size: 17px; line-height: 1.5; color: var(--text); border-top: 1px solid rgba(191, 178, 155, 0.25); }
+  .end p { max-width: 34rem; }
+  a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+  @media (max-width: 900px) {
+    .layout { --nav: 60px; grid-template-columns: minmax(0, 1fr); }
+    .stage { height: 42svh; }
+    .label { top: 12px; left: 12px; font-size: 22px; }
+    .label.on { right: 12px; }
+    .jump { left: 12px; bottom: 12px; max-width: calc(100% - 156px); }
+    .again { right: 12px; bottom: 12px; }
+    select { font-size: 16px; text-overflow: ellipsis; }
+    .list { padding: 0 var(--pad-x) 40vh; }
+    h2 { padding-top: 56px; }
+    article { padding: 28px 0 36px; scroll-margin-top: calc(42svh + 60px); }
+    .problem { font-size: 19px; }
+    .meaning { font-size: 18px; }
+    dl { grid-template-columns: 6rem minmax(0, 1fr); gap: 8px 12px; }
+    button { min-height: 44px; }
+  }
+</style>

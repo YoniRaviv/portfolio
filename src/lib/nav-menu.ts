@@ -103,7 +103,7 @@ export function mountNavMenu(): void {
   });
 
   // Close if the viewport grows back to desktop while the menu is open.
-  window.matchMedia('(min-width: 721px)').addEventListener('change', (e) => {
+  window.matchMedia('(min-width: 1101px)').addEventListener('change', (e) => {
     if (e.matches && open) closeMenu(false);
   });
 

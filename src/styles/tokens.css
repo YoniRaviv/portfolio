@@ -6,6 +6,8 @@
   --text-prose: #DED5C4;
   --accent: #FF6F59;
   --accent-soft: rgba(255, 111, 89, 0.18);
+  --panel-without: #1b1a19;
+  --panel-with: #2a1c19;
   --pad-x: clamp(20px, 4vw, 80px);
   --display: "Bebas Neue", "Anton", "Archivo Black", sans-serif;
   --sans: "League Spartan Variable", "League Spartan", ui-sans-serif, system-ui, sans-serif;

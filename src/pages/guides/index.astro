@@ -1,0 +1,108 @@
+---
+import Base from '@/layouts/Base.astro';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+import { getPublishedGuides, guideLabels } from '@/lib/guides';
+
+const guides = await getPublishedGuides();
+---
+<Base
+  route="guides"
+  ogType="website"
+  title="Guides — Yonathan Raviv"
+  description="Visual one-page guides: a word, a prompt or an idea, shown without it and then with it."
+  ogImage={guides[0] && `/og/guides/${guides[0].id}.png`}
+>
+  <Nav />
+  <main>
+    <header>
+      <h1>Guides</h1>
+      <p>Pick a guide. Each one shows an idea without it, then with it.</p>
+    </header>
+    {guides.length === 0 && <p class="empty">No guides yet.</p>}
+    <ul>
+      {guides.map((g) => (
+        <li>
+          <div class="info">
+            <h2><a href={`/guides/${g.id}`} data-thought-link>{g.data.title}</a></h2>
+            <p>{g.data.description}</p>
+            <div class="action">
+              <span class="open" aria-hidden="true">
+                Open guide
+                <svg viewBox="0 0 20 12" width="20" height="12"><path d="M0 6H18M13 1L18 6L13 11" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
+              </span>
+              <span class="count">{g.data.items.length} {guideLabels[g.data.kind].unit}{g.data.draft && ' (draft)'}</span>
+            </div>
+          </div>
+          <div class="cover" aria-hidden="true"><span>{g.data.headline[0]}</span><span>{g.data.headline[1]}</span></div>
+        </li>
+      ))}
+    </ul>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  main { position: relative; z-index: 10; padding: 160px var(--pad-x); }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px 96px;
+    padding-bottom: 64px;
+  }
+  h1 { font: 400 clamp(64px, 13vw, 200px)/0.82 var(--display); color: var(--text-bright); }
+  header p { max-width: 24rem; font-size: 24px; font-weight: 300; line-height: 1.4; color: var(--text-bright); text-wrap: balance; }
+
+  .empty { font-size: 24px; color: var(--text); }
+
+  /* One guide = one framed block = one link: the title's ::after covers the whole block. */
+  ul { list-style: none; display: grid; gap: 40px; }
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid rgba(191, 178, 155, 0.3);
+    transition: border-color 0.25s;
+  }
+  h2 { font: 400 clamp(56px, 7vw, 112px)/0.88 var(--display); }
+  h2 a { color: var(--text-bright); text-decoration: none; transition: color 0.25s; }
+  h2 a::after { content: ""; position: absolute; inset: 0; }
+  .info { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 48px); }
+  .info p { max-width: 30rem; margin: 20px 0 40px; font-size: 19px; line-height: 1.5; color: var(--text-prose); }
+  .action { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: auto; font: 500 16px var(--mono); }
+  .open {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    color: var(--accent);
+    border: 1px solid currentColor;
+    transition: color 0.25s, background-color 0.25s;
+  }
+  .open svg { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .count { font-weight: 400; color: var(--text); }
+
+  li:hover, li:focus-within { border-color: var(--accent); }
+  li:hover h2 a, li:focus-within h2 a { color: var(--accent); }
+  li:hover .open, li:focus-within .open { color: var(--main); background: var(--accent); }
+  li:hover .open svg { transform: translateX(5px); }
+  h2 a:focus-visible { outline: none; }
+  li:has(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+  /* Stacked like the first slide, so it reads as a picture and not as two buttons. */
+  .cover { container-type: inline-size; display: grid; grid-template-rows: 1fr 1fr; min-height: 400px; }
+  .cover span { display: flex; align-items: center; padding: 0 clamp(24px, 3vw, 48px); font: 400 13cqw/0.9 var(--display); white-space: nowrap; }
+  .cover span:first-child { color: var(--text-dim); background: var(--panel-without); }
+  .cover span:last-child { color: var(--main); background: var(--accent); }
+
+  @media (max-width: 800px) {
+    main { padding: 104px var(--pad-x) 96px; }
+    header { padding-bottom: 40px; }
+    header p { font-size: 20px; }
+    li { grid-template-columns: 1fr; }
+    .info p { margin: 14px 0 28px; }
+    .cover { min-height: 200px; }
+  }
+</style>

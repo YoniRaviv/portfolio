@@ -1,0 +1,8 @@
+---
+import { promptParts } from '@/lib/guides';
+interface Props { text: string }
+---
+{promptParts(Astro.props.text).map((p) => (p.strong ? <mark>{p.text}</mark> : p.text))}
+<style>
+  mark { background: none; color: var(--accent); }
+</style>

@@ -111,3 +111,25 @@ export function blogIndexSchema(posts: CollectionEntry<'thoughts'>[]) {
     })),
   };
 }
+
+export function guideSchema(guide: CollectionEntry<'guides'>) {
+  const { title, description, date, kind, items } = guide.data;
+  const url = `${site.url}/guides/${guide.id}/`;
+  const base = {
+    '@context': 'https://schema.org',
+    '@id': `${url}#guide`,
+    url,
+    name: title,
+    description,
+    datePublished: date.toISOString(),
+    author: { '@id': `${site.url}/#person` },
+    image: `${site.url}/og/guides/${guide.id}.png`,
+    inLanguage: 'en',
+  };
+  if (kind === 'prompts') return { ...base, '@type': 'CreativeWork' };
+  return {
+    ...base,
+    '@type': 'DefinedTermSet',
+    hasDefinedTerm: items.map((i) => ({ '@type': 'DefinedTerm', name: i.name, description: i.meaning })),
+  };
+}

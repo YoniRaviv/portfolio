@@ -63,7 +63,7 @@ export function unlockScroll(): void {
 // scrolling in the same tick is silently dropped. We poll `lenis.isStopped`
 // and scroll the moment Lenis actually resumes (capped so we never loop
 // forever; `force` covers the final call regardless).
-export function scrollToAnchor(id: string): void {
+export function scrollToAnchor(id: string, immediate = false): void {
   const target = document.getElementById(id);
   if (!target) return;
   if (!lenis) {
@@ -76,7 +76,7 @@ export function scrollToAnchor(id: string): void {
       requestAnimationFrame(run);
       return;
     }
-    lenis!.scrollTo(target, { force: true });
+    lenis!.scrollTo(target, { force: true, immediate });
   };
   run();
 }

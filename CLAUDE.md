@@ -38,6 +38,14 @@ Each frame, `HeroScene.ts` lerps `currentRig` toward the probe's target rig (`RI
 
 > **Critical coupling:** `SECTION_KEYS` in `types.ts`, the keys in `rigs/index.ts`, and the DOM `id`s on each `<section>` (and the order in `index.astro`) must all stay in sync — the probe does `document.getElementById(key)`. Adding/renaming/reordering a section means updating all of these plus adding desktop+mobile rig files.
 
+### Guides (`/guides`)
+Visual one-pagers built on one format: each idea shown **without** it, then **with** it. `draft: true` hides a guide in production; the nav link appears once one is published.
+- `src/content/guides/<slug>.yaml` — all copy. `kind: glossary` items need a `diagram`; `kind: prompts` items highlight phrases with `**…**`. The schema in `content.config.ts` caps text lengths so slides fit.
+- `src/components/guides/diagrams.ts` — one `draw(id, t, on)` per diagram, used for both the looping page animation and the slide still (`STILL`). A new term needs an entry in `DIAGRAM_IDS`, `STILL` and `draw`.
+- `kind: scenes` (`game-look`) — for people building games with AI: each term starts from the `problem` they see, then the word, then a prompt that works for any game (problem, word, limits). A sticky live WebGL stage sits beside a scrolling list; the divider follows the pointer. `SceneFinder.astro` + `src/lib/scene-search.ts` turn a plain-language problem into a term; add `keywords` for words people would type. `SceneGuide.astro` is the markup, `src/lib/scene-stage.ts` the interaction, `src/lib/scene-renderer.ts` the WebGL, `scenes.frag` all the scenes in one shader (compiled once per term via `#define`s in `scenes.ts`).
+- `src/components/guides/GuideSlides.astro` — the 4:5 slides, rendered at the dev-only route `/guides/<slug>/slides`.
+- `npm run guides:export <slug>` — writes PNGs + PDF to the git-ignored `exports/guides/<slug>/`; fails if text overflows a slide.
+
 ### Client-side behavior
 `src/layouts/Base.astro` wraps the page and mounts four vanilla-TS modules from `src/lib/` on every load:
 - `smooth-scroll.ts` — Lenis smooth scrolling + anchor interception (no section snapping).
