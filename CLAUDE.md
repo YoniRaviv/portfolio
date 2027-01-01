@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run preview` — serve the built site locally
 - `npm run typecheck` — `astro check` (TS + `.astro` type checking; run this to validate, there is no separate test suite)
 
-There is no linter, test runner, or CI config in the repo. `npm run typecheck` is the only verification gate.
+There is no linter, test runner, or CI config in the repo. `npm run typecheck` is the only verification gate. Don't run it while `npm run dev` is up: both write `node_modules/.vite`, and the dev server then fails to load the 3D scene until restarted.
 
 ## Stack & conventions
 
@@ -27,14 +27,22 @@ All copy and structured data live in `src/content/*.ts` and are re-exported from
 A single persistent full-viewport Three.js canvas (`#stage`) travels through every section as the user scrolls — the same 3D "mask" model repositions, rescales, relights, and rotates per section, then swaps to a katana in `How` that descends and embeds in `Contact`.
 
 - `src/components/HeroScene/index.astro` — mounts `#stage` and **lazy-loads** the scene: it only dynamic-imports `HeroScene.ts` when the stage scrolls into view, and **not at all** under `prefers-reduced-motion`. Three.js code-splits into its own chunk this way.
-- `src/components/HeroScene/HeroScene.ts` — owns all Three.js setup (lights, GLB loading via tree-shaken `GLTFLoader` + `MeshoptDecoder`, particles) and the single per-frame `animate()` loop. It does **not** define poses.
-- `src/components/HeroScene/scene/rigs/<section>.ts` — each section's poses as `SectionRig` (`start`, optional `end`, `transitionOut`, `holdStart`), with **separate desktop and mobile variants**. These files are heavily commented with the knobs to tune (lighting intensities, beam position, scale, pitch/yaw bias). Tune visuals here.
+- `src/components/HeroScene/HeroScene.ts` — owns all Three.js setup (lights, GLB loading via tree-shaken `GLTFLoader` + `MeshoptDecoder`) and the single per-frame `animate()` loop. It does **not** define poses.
+- `src/components/HeroScene/scene/rigs/<section>.ts` — each section's mask pose and lighting as `SectionRig` (`start`, optional `end`, `holdStart`, `arriveAt`, `transitionOut`, `via` for arcs between sections), with **separate desktop and mobile variants**. Every knob is documented on `Rig` in `types.ts`. Tune visuals here.
+- `src/components/HeroScene/scene/turn.ts` — the mask's rotation: one continuous turn to the viewer's right, straight when leaving Hero and straight again before Where. Don't add per-section yaw, pitch or roll changes; mask sections use `faceLens()` for pitch.
+- `src/components/HeroScene/scene/katana.ts` — the katana's model prep and its whole scroll choreography (enter → travel → lean, draw back, strike). Its pose is a pure function of scroll; only the impact runs on time. Stage it with `KATANA_DESKTOP` / `KATANA_MOBILE`.
+- `src/components/HeroScene/scene/environment.ts` — procedural studio softboxes used as `scene.environment`. Both models are metal, so this does most of the lighting work.
+- `src/components/HeroScene/scene/mask-material.ts` — the mask's cyberpunk layer: neon in the cracks (`neon` in the rigs) and the hologram scan front that builds it in the opening.
+- `src/components/HeroScene/scene/post.ts` — MSAA + bloom + glitch (tearing + RGB split) + tone mapping on a transparent canvas; trigger bursts with `glitch()` in `HeroScene.ts`. `embers.ts`, `sparks.ts`, `glow.ts` are the particle and halo effects.
+- `src/components/HeroScene/scene/layout.ts` — cached section offsets and the sticky release point (`anchor`), re-measured only when the page resizes. `PLANT_LINE` is where the blade meets the Contact cards.
 - `src/components/HeroScene/scene/rigs/index.ts` — assembles `SECTION_RIGS_DESKTOP` / `SECTION_RIGS_MOBILE` keyed by `SectionKey`.
 - `src/components/HeroScene/scene/section-probe.ts` — reads scroll position, finds the active section, computes within-section progress (`start`→`end`) and the cross-section blend, and returns the **target** `Rig`.
 - `src/components/HeroScene/scene/rig-math.ts` — `lerpRig` / `cloneRig`.
 - `src/components/HeroScene/scene/types.ts` — `Rig` / `SectionRig` interfaces, model URLs, and `SECTION_KEYS`.
 
-Each frame, `HeroScene.ts` lerps `currentRig` toward the probe's target rig (`RIG_LERP`) for smooth transitions, then applies position/scale to `stageGroup`, lighting/fog/exposure to the scene, and cursor-relative rotation to the mask. The sword swap, landing choreography, mobile ambient motion, and the Contact "anchor" (canvas stops following the viewport and scrolls with the page) all live in `animate()` and are driven by a scroll probe (`window.scrollY + innerHeight/2`) against section `offsetTop`s.
+Each frame, `HeroScene.ts` damps the current rig toward the probe's target rig (`RIG_FOLLOW`; use `damp` from `scene/easing.ts`, never a fixed per-frame lerp), then applies it to the mask and lights. Beam positions are offsets from the current subject. The mask → katana swap happens while the opaque Where section covers the canvas, so Where must stay opaque and at least one viewport tall; rendering pauses while it is covered. In Contact the sticky canvas releases at `anchor` and scrolls with the page.
+
+Gotcha: three.js lights can't be limited to one mesh with `layers`; a light outside the camera's layers is never rendered at all.
 
 > **Critical coupling:** `SECTION_KEYS` in `types.ts`, the keys in `rigs/index.ts`, and the DOM `id`s on each `<section>` (and the order in `index.astro`) must all stay in sync — the probe does `document.getElementById(key)`. Adding/renaming/reordering a section means updating all of these plus adding desktop+mobile rig files.
 

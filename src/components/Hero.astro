@@ -66,6 +66,10 @@ import { hero } from "@/content";
     inset: 0;
     z-index: 2;
     pointer-events: none;
+    /* Fades out before the section ends. The 3D stage is pinned behind this, so
+       a hard bottom edge would slice across the mask while scrolling to Who. */
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 98%);
+    mask-image: linear-gradient(to bottom, #000 62%, transparent 98%);
     background:
       radial-gradient(
         ellipse 50% 50% at 70% 45%,
