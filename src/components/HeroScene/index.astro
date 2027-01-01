@@ -97,54 +97,84 @@
         z-index: 2;
     }
 
-    /* Contact moon backdrop. Now a CHILD of #stage instead of a sibling —
-     this means it automatically inherits #stage's sticky scroll behaviour
-     (stays at viewport top while sticky, scrolls up with #stage when
-     sticky releases). No more JS-driven translation needed on the moon:
-     the browser positions both moon and canvas as a single unit, on the
-     compositor. */
+    /* Contact moon. A child of #stage, so it is pinned and released together
+     with the canvas by the compositor. HeroScene.ts writes:
+       --moon-cx / --moon-cy  centre, in canvas px (only on resize)
+       --moon-rise            px still to climb
+       --moon-horizon         canvas y below which it is hidden
+       --moon-pulse           1 at the katana's impact, decaying to 0 */
     .stage > .moon {
+        --size: min(74vh, 82vw);
         position: absolute;
-        /* Pin to stage's top-left corner; positioning is done entirely by
-           transform so changing --moon-cx/--moon-cy doesn't trigger layout. */
-        top: 0;
-        left: 0;
-        width: min(76vh, 82vw);
+        top: calc(var(--size) / -2);
+        left: calc(var(--size) / -2);
+        width: var(--size);
         aspect-ratio: 1;
         border-radius: 50%;
-        z-index: 1; /* below canvas (z-index:2), still inside #stage's stacking context */
+        z-index: 1; /* behind the canvas */
         pointer-events: none;
         opacity: 0;
         will-change: opacity, transform;
-        /* Transform:
-           1. translate3d(--moon-cx, --moon-cy): position the moon's top-left
-              corner at the blade-centre pixel (HeroScene.ts writes these in
-              CANVAS coordinates — no scroll offset, since sticky handles
-              scroll-lock).
-           2. translate(-50%, -45%): centre the moon on that point.
-           Fallback values (50vw / 50vh) just centre the moon if JS hasn't
-           written cx/cy yet. */
-        transform:
-            translate3d(var(--moon-cx, 50vw), var(--moon-cy, 50vh), 0)
-            translate(-50%, -45%);
-        border: 1.5px solid color-mix(in srgb, var(--accent) 50%, transparent);
-        background: radial-gradient(
-            circle,
-            color-mix(in srgb, var(--accent) 12%, transparent) 0%,
-            color-mix(in srgb, var(--accent) 4%, transparent) 55%,
-            transparent 75%
+        transform: translate3d(
+            var(--moon-cx, 50vw),
+            calc(var(--moon-cy, 50vh) + var(--moon-rise, 0px)),
+            0
         );
-        box-shadow:
-            0 0 46px 9px color-mix(in srgb, var(--accent) 16%, transparent),
-            inset 0 0 42px color-mix(in srgb, var(--accent) 8%, transparent);
+        clip-path: inset(
+            -50% -50%
+            calc(
+                var(--moon-cy, 50vh) + var(--moon-rise, 0px) + var(--size) / 2 -
+                    var(--moon-horizon, 200vh)
+            )
+            -50%
+        );
+        /* Lit from below, where the blade goes in. */
+        background:
+            radial-gradient(
+                circle at 42% 88%,
+                color-mix(in srgb, var(--accent) 30%, transparent) 0%,
+                color-mix(in srgb, var(--accent) 11%, transparent) 42%,
+                color-mix(in srgb, var(--accent) 3%, transparent) 75%
+            );
+        box-shadow: 0 0 120px 10px color-mix(in srgb, var(--accent) 11%, transparent);
     }
-    /* Mobile: keep it centred but a touch smaller so it doesn't overflow. */
+    /* Rim: bright along the bottom, dying out toward the top. */
+    .stage > .moon::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        padding: 1.5px;
+        background: linear-gradient(
+            to top,
+            color-mix(in srgb, var(--accent) 95%, white) 0%,
+            color-mix(in srgb, var(--accent) 55%, transparent) 45%,
+            color-mix(in srgb, var(--accent) 12%, transparent) 100%
+        );
+        -webkit-mask:
+            linear-gradient(#000 0 0) content-box,
+            linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask:
+            linear-gradient(#000 0 0) content-box,
+            linear-gradient(#000 0 0);
+        mask-composite: exclude;
+    }
+    /* Shockwave ring on impact: opacity + scale only, so it stays cheap. */
+    .stage > .moon::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 2px solid var(--accent);
+        opacity: calc(var(--moon-pulse, 0) * 0.8);
+        transform: scale(calc(1.22 - var(--moon-pulse, 0) * 0.22));
+    }
     @media (max-width: 720px) {
         .stage > .moon {
-            width: min(72vh, 94vw);
+            --size: min(56vh, 92vw);
         }
     }
-
 </style>
 
 <script>
